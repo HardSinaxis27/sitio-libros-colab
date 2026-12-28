@@ -72,5 +72,10 @@ Todo lo marcado con borde punteado en el sitio (`data-placeholder`) es relleno:
 - Movimiento: los bloques aparecen con `IntersectionObserver` en 200 ms. Si el sistema pide menos
   movimiento (`prefers-reduced-motion`), aparecen de una y las tarjetas no se levantan.
 - Los iconos de las tarjetas son SVG en línea: no hay peticiones extra ni imágenes que descargar.
-- Peso total de la página: CSS 12 KB, JS 2 KB, logo 28 KB, portadas de muestra SVG de 1 KB cada una.
-  No hay ninguna imagen por encima de 30 KB.
+- Peso total de la página: CSS 13 KB, JS 2 KB, logo 28 KB, portadas y capturas de muestra SVG de
+  2 KB cada una. No hay ninguna imagen por encima de 30 KB.
+- La portada lleva una ilustración SVG en línea (un cuaderno abierto con celdas de código y una curva
+  de datos). No es una foto: cuando Oreo elija la imagen real, se reemplaza el bloque `.portada__imagen`.
+- Las portadas y capturas de muestra están en tonos de la marca para que la grilla se lea como algo
+  intencional y no como restos de otro diseño.
+- En el teléfono las fichas de libro van en dos columnas a partir de 600 px de ancho hacia abajo.

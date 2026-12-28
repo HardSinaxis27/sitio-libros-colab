@@ -255,12 +255,8 @@ textarea{min-height:120px;resize:vertical}
 }
 .destaque{color:var(--amarillo)}
 .portada__bajada{color:#DCE8FA;font-size:1.1rem;max-width:52ch;margin:0}
-.portada__imagen{
-  aspect-ratio:4/3;border:2px dashed rgba(255,255,255,.45);border-radius:var(--radio);
-  background:rgba(255,255,255,.06);display:grid;place-items:center;text-align:center;
-  padding:20px;color:#CBDCF6;font-size:.92rem;line-height:1.5;
-}
-.portada__imagen[data-placeholder]{outline:none}
+.portada__imagen{aspect-ratio:4/3;display:grid;place-items:center}
+.portada__imagen svg{width:100%;height:auto;max-width:560px;display:block}
 
 .boton--claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .boton--claro:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
@@ -306,4 +302,17 @@ textarea{min-height:120px;resize:vertical}
 @media (max-width:560px){
   .portada h1{font-size:2.05rem}
   .portada__bajada{font-size:1rem}
+}
+
+/* ---------- Fichas de libro: dos columnas en el telefono ---------- */
+@media (max-width:600px){
+  [data-placeholder]{outline-width:1px;outline-offset:2px}
+  .libros{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 34px}
+  .libro__cuerpo{padding:12px;gap:7px}
+  .libro__titulo{font-size:.97rem;line-height:1.25}
+  .libro__autor{font-size:.82rem}
+  .libro__sinopsis{font-size:.86rem;line-height:1.45}
+  .libro__precio{font-size:.85rem;padding:3px 9px}
+  .libro .boton{padding:9px 10px;font-size:.9rem}
+  .nota{font-size:.75rem;line-height:1.4}
 }
