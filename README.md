@@ -1,85 +1,68 @@
-# Sheetrainer · CCS Labs
+# Sheetrainer CCS Labs
 
-Sitio de una sola página con secciones y anclas. Dos servicios: **Libros Digitales**
-(conocimiento que puedes aplicar) y **Cuadernos Notebook de Colab** (herramientas para experimentar
-y crear).
+Sitio de una página para el laboratorio: libros digitales y cuadernos de Google Colab. Es un solo
+`index.html` con el CSS dentro. Sin frameworks, sin build y sin dependencias de JavaScript.
 
-HTML, CSS y JavaScript planos. Sin frameworks, sin build, sin dependencias, sin fuentes externas ni
-CDN. Se publica tal cual en GitHub Pages o Netlify.
+Publicado en GitHub Pages: https://hardsinaxis27.github.io/sitio-libros-colab/
 
-## Dónde está publicado
+## Secciones
 
-GitHub Pages: https://hardsinaxis27.github.io/sitio-libros-colab/ — repo
-`HardSinaxis27/sitio-libros-colab`, rama `main`, raíz. La migración a Netlify queda para después y no
-necesita build.
+1. Portada con las tres palabras (Aprende. Experimenta. Construye.) y cuatro logos flotantes.
+2. `#libros` — Fine-Tuning con Python, de Jhommis Carvajal, con la portada real.
+3. `#colab` — las tres tarjetas que se apilan al bajar: Cuéntanos, Diseñamos, Ejecutas.
+4. `#tecnologias` — el laboratorio: seis tarjetas en un track horizontal que avanza con el scroll.
+5. Lema: "Aprender haciendo. Crear experimentando.", que se rellena al entrar.
+6. `#contacto` — el pie, con el botón de WhatsApp.
 
-## Secciones (anclas)
+## Animaciones
 
-`#inicio` · `#servicios` · `#libros` · `#colab` · `#tecnologias` · `#nosotros` · `#contacto`
+Todas son CSS con `animation-timeline` (scroll y view): la barra de progreso de arriba, las palabras
+de la portada que se abren y se desvanecen, el giro de la portada del libro, el apilado de las
+tarjetas de Colab, el track de Tecnologías y el relleno del lema.
 
-La cabecera es fija. En pantallas de hasta 900 px el menú se despliega con el botón de hamburguesa.
+- Todo el bloque animado está dentro de `@supports (animation-timeline:view())` y de
+  `@media (prefers-reduced-motion:no-preference)`. Donde no hay soporte, o si el sistema pide menos
+  movimiento, la página se ve completa y quieta: las tarjetas de Tecnologías se acomodan en grilla y
+  el lema queda en blanco entero.
+- Los tres iconos de las tarjetas de Colab son SVG propios, no emojis, para que se vean igual en
+  cualquier sistema.
 
-Antes del pie hay una banda de cierre con el botón grande de WhatsApp, que abre el chat con el
-mensaje ya escrito.
+## Paleta y tipografía
 
-## Identidad
+`--ink #030d27`, `--navy #061b49`, `--blue #0755b9`, `--cyan #00c9f2`, `--ice #edf7ff`. Todas las
+combinaciones de texto pasan AA (la más baja es 6.43).
 
-- Paleta medida de las placas de marca: azul profundo `#0B3085`, azul medio `#1E65C9`, cian
-  `#2BC6EF`, amarillo `#F0C60F`, naranja `#DC7C22`, fondo `#F4F7FC`, texto `#0A1A3C`.
-- Cuerpo claro; portada, sección de tecnologías, pie y cabecera en azul profundo. El cian y el
-  naranja quedan en acentos finos. El amarillo va en los botones principales.
-- Texto sobre amarillo siempre en azul profundo (nunca blanco). Todas las combinaciones usadas pasan
-  AA.
-- Logo: recorte del triángulo de la placa de marca, con fondo transparente
-  (`assets/img/logo-150.png`, `assets/img/favicon.png`).
-- Nombre: **SHEETRAINER** con una sola T, como el logo. La frase del pie es "Tecnología con propósito
-  humano".
+Tipografías: Unbounded (títulos) y Manrope (texto), cargadas desde Google Fonts. Si no cargan, caen a
+Arial.
 
 ## Archivos
 
 ```
-index.html                    la página completa
-assets/css/estilos.css        hoja única
-assets/js/sitio.js            menú, aparición suave, formulario a WhatsApp
-assets/img/portada-fine-tuning.webp   portada del libro (1092 px, 148 KB)
-assets/img/portada-fine-tuning.jpg    respaldo para navegadores sin WebP (900 px)
-assets/img/red-nodos.svg      ilustración de la portada (red de nodos)
-assets/img/franja-libros.svg  franja ilustrada de la tarjeta de libros
-assets/img/franja-colab.svg   franja ilustrada de la tarjeta de cuadernos
-assets/img/tecnologias/*.png  logos de la sección de tecnologías
-assets/img/logo-150.png       logo con transparencia
-assets/img/favicon.png        favicon
-netlify.toml                  configuración para Netlify, sin build
-.nojekyll                     para que GitHub Pages no procese el sitio con Jekyll
+index.html                          la página completa
+assets/img/portada-fine-tuning.webp portada del libro (1092 px, 148 KB)
+assets/img/portada-fine-tuning.jpg  respaldo para navegadores sin WebP
+assets/img/tecnologias/*.png        los seis logos: python, colab, kaggle, huggingface, unsloth, ollama
+assets/img/favicon.png              icono
+assets/img/logo-150.png             la marca (triángulo y pesa), por si se necesita suelta
 ```
 
-## El formulario y WhatsApp
+Los logos van servidos desde el propio repo, dentro del cuadro blanco redondeado. No hay ninguna
+llamada a CDNs de iconos ni reemplazos por texto si una imagen falla.
 
-El formulario no envía nada a ningún servidor. Toma el nombre, el servicio y el mensaje, arma el
-texto y abre WhatsApp con `wa.me`. El número está en una constante al principio de
-`assets/js/sitio.js`:
+## WhatsApp
 
-```js
-const NUMERO_WHATSAPP = "584241303136";
-```
+Los cuatro botones abren WhatsApp con el mensaje ya escrito. Número: **584241303136** (sin `+`, sin
+espacios, sin guiones).
 
-Formato: código de país + número, sin `+`, sin espacios ni guiones. El botón flotante usa la misma
-constante.
+| Botón | Mensaje |
+| --- | --- |
+| Descubrir (portada) | Hola, Sheetrainer CCS Labs |
+| Solicitar el libro | Hola, quiero informacion sobre Fine-Tuning con Python |
+| Solicitar mi notebook | Hola, quiero solicitar un notebook personalizado de Google Colab |
+| Hablemos por WhatsApp (pie) | Hola, Sheetrainer CCS Labs |
 
-## Contenido pendiente
+## Pendiente
 
-- Sinopsis y precio del libro: hoy la sinopsis es el subtítulo de la portada y el precio se consulta.
-- Portadas de los cuadernos y capturas de ejemplo: todavía no hay.
+- Sinopsis y precio del libro, si Oreo los quiere publicar.
+- Portadas y capturas de los cuadernos de Colab.
 - Dominio propio, si lo quieren.
-
-## Decisiones técnicas
-
-- Accesibilidad: salto al contenido, foco visible, `aria-current` en la navegación, etiquetas en todos
-  los campos, `aria-expanded` en el menú, `alt` en las imágenes con contenido y texto alternativo
-  vacío en las decorativas, contraste AA y un estado con `aria-live` para el formulario.
-- Movimiento: los bloques aparecen con `IntersectionObserver` en 200 ms. Con
-  `prefers-reduced-motion` aparecen de una, las tarjetas no se levantan y el scroll no se suaviza.
-- Peso: CSS 16 KB, JS 6 KB, portada 148 KB en WebP (175 KB el respaldo JPEG), el resto SVG y PNG de
-  pocos KB. Ninguna imagen pasa de 200 KB.
-- La portada del libro se muestra entera, sin recortar ni deformar, sobre un fondo azul del mismo
-  tono.
