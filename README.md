@@ -51,12 +51,11 @@ llamada a CDNs de iconos ni reemplazos por texto si una imagen falla.
 
 ## WhatsApp
 
-Los cuatro botones abren WhatsApp con el mensaje ya escrito. Número: **584241303136** (sin `+`, sin
-espacios, sin guiones).
+Tres botones abren WhatsApp con el mensaje ya escrito. Número: **584241303136** (sin `+`, sin
+espacios, sin guiones). El botón de la portada, "Descubrir", no abre WhatsApp: baja a `#libros`.
 
 | Botón | Mensaje |
 | --- | --- |
-| Descubrir (portada) | Hola, Sheetrainer CCS Labs |
 | Solicitar el libro | Hola, quiero informacion sobre Fine-Tuning con Python |
 | Solicitar mi notebook | Hola, quiero solicitar un notebook personalizado de Google Colab |
 | Hablemos por WhatsApp (pie) | Hola, Sheetrainer CCS Labs |
