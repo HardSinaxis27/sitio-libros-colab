@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sheetrainer CCS Labs | Laboratorio de IA</title>
 <meta name="description" content="Libros digitales sobre inteligencia artificial y notebooks de Google Colab personalizados.">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="assets/img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#030d27;--navy:#061b49;--blue:#0755b9;--cyan:#00c9f2;--ice:#edf7ff}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{font:17px/1.6 Manrope,Arial,sans-serif;background:var(--ink);color:#fff;overflow-x:clip}
 h1,h2,h3,.brand{font-family:Unbounded,Arial,sans-serif;line-height:1.15}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:16px 5%;background:#030d27cc;backdrop-filter:blur(12px);font-size:14px}
+img{max-width:100%}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+header{position:fixed;z-index:9;display:flex;align-items:center;font-size:14px}
 .brand{font-size:14px}.brand span{color:var(--cyan)}
-nav{display:flex;gap:20px}
 .progress{position:fixed;top:0;left:0;z-index:10;width:100%;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));transform-origin:left;scale:0 1}
 .btn{display:inline-block;background:var(--cyan);color:var(--ink);padding:16px 30px;border-radius:50px;font-weight:700;transition:scale .2s}
 .btn:hover{scale:1.06}
@@ -30,7 +31,7 @@ h1{font-size:clamp(30px,8.5vw,120px);font-weight:800;position:relative;z-index:1
 h1 span{display:block}
 h1 span:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--cyan)}
 .hero .btn{position:relative;z-index:1}
-.f{position:absolute;width:64px;height:64px;left:var(--x);top:var(--y);animation:bob 4s ease-in-out infinite alternate}
+.f{position:absolute;z-index:1;width:64px;height:64px;left:var(--x);top:var(--y);animation:bob 4s ease-in-out infinite alternate}
 .logo{width:100%;height:100%;border-radius:28%;background:#fff;display:grid;place-items:center;color:var(--navy);font-weight:800;box-shadow:0 0 40px #00c9f255}
 .logo img{width:58%;height:58%;object-fit:contain}
 .logo img.wide{width:86%}
@@ -64,11 +65,11 @@ footer p{font-size:13px}
 
 @keyframes bob{to{translate:0 -22px}}
 @media(max-width:600px){
- nav{width:100%;justify-content:space-between;gap:8px;font-size:13px}
  .f{width:46px;height:46px}
  .card{padding:30px}
 }
 
+/* Animaciones ligadas al scroll: solo si el navegador las admite */
 @supports (animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){
  .progress{animation:bar linear both;animation-timeline:scroll()}
@@ -101,22 +102,85 @@ footer p{font-size:13px}
 @keyframes slide{to{transform:translateX(calc(100vw - 100%))}}
 @keyframes fill{to{background-position:0 0}}
 
-/* --- Ajustes de integración --- */
-section[id],footer[id]{scroll-margin-top:84px}
-img{max-width:100%}
-@media (prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .f{animation:none}
- .btn{transition:none}
- .btn:hover{scale:1}
-}
+/* ===== Más animación ===== */
+body::before{content:"";position:fixed;inset:-260px;z-index:-1;pointer-events:none;background-image:radial-gradient(#00c9f2 1.5px,transparent 2px),radial-gradient(#fff8 1px,transparent 1.5px);background-size:110px 110px,70px 70px;animation:stars 12s linear infinite;will-change:transform}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:min(90vw,720px);aspect-ratio:1;background:conic-gradient(transparent,#00c9f266,transparent 35%,#8b5cf666,transparent 70%);filter:blur(30px);animation:turn 7s linear infinite}
+.hero::after{width:45vw;height:45vw;left:-10vw;bottom:-10vw;background:#0755b9;filter:blur(90px);animation:blob 8s ease-in-out infinite alternate}
+h1 b{display:block;animation:drop 1s cubic-bezier(.2,1.5,.4,1) both}
+h1 span:nth-child(odd) b{background:linear-gradient(90deg,#fff,#00c9f2,#b69cff,#fff) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drop 1s cubic-bezier(.2,1.5,.4,1) both,flow 4s linear infinite}
+h1 span:nth-child(2) b{animation-delay:.25s}
+h1 span:nth-child(3) b{animation-delay:.5s,0s}
+.btn{animation:pulse 1.6s infinite}
+.band{background:#00c9f2;color:#030d27;font:800 26px Unbounded,sans-serif;white-space:nowrap;overflow:hidden;padding:18px 0;rotate:-2.5deg;margin:-12px -3%;position:relative;z-index:2}
+.band div{display:inline-block;animation:march 14s linear infinite}
+.band.alt{background:#8b5cf6;color:#fff;rotate:2.5deg}
+.alt div{animation-direction:reverse}
+.cover{animation:bob 3s ease-in-out infinite alternate,aura 3s ease-in-out infinite alternate}
+.tags b{display:inline-block;position:relative}
+.tags b:hover{background:#0755b9;color:#fff;rotate:-6deg}
+.card{overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff6 50%,transparent 60%) 0/250%;animation:flow 3s linear infinite;pointer-events:none}
+.card i{display:inline-block;align-self:flex-start;animation:wiggle 1.4s ease-in-out infinite}
+.tile{animation:glow 2.5s ease-in-out infinite alternate}
+.tile:nth-child(even){animation-delay:-1.25s}
+.tile .logo{animation:flipy 4s ease-in-out infinite}
+.spark{position:fixed;z-index:20;width:9px;height:9px;border-radius:50%;pointer-events:none}
+@keyframes stars{to{transform:translate3d(-110px,-220px,0)}}
+@keyframes turn{to{rotate:360deg}}
+@keyframes blob{to{translate:60vw -30vh;scale:1.4}}
+@keyframes drop{from{opacity:0;transform:perspective(600px) translateY(-90px) rotateX(90deg)}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #00c9f2cc}100%{box-shadow:0 0 0 22px #00c9f200}}
+@keyframes march{to{translate:-50% 0}}
+@keyframes aura{from{filter:drop-shadow(0 0 8px #00c9f2)}to{filter:drop-shadow(0 0 36px #8b5cf6)}}
+@keyframes wiggle{25%{rotate:-18deg;scale:1.2}75%{rotate:18deg}}
+@keyframes glow{from{box-shadow:0 0 0 #00c9f200;border-color:#ffffff2b}to{box-shadow:0 0 45px #00c9f288;border-color:#00c9f2}}
+@keyframes flipy{0%,55%{rotate:y 0deg}100%{rotate:y 360deg}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+/* ===== Segunda capa de animación ===== */
+.intro{position:fixed;inset:0;z-index:50;background:#030d27;display:grid;place-items:center;pointer-events:none;animation:curtain .7s 1.3s cubic-bezier(.8,0,.2,1) forwards}
+.intro i{width:110px;height:110px;border-radius:50%;border:5px solid #ffffff1f;border-top-color:#00c9f2;border-bottom-color:#8b5cf6;animation:turn .8s linear infinite}
+h1 span:nth-child(1) b{animation-delay:1.5s,0s}
+h1 span:nth-child(2) b{animation-delay:1.75s}
+h1 span:nth-child(3) b{animation-delay:2s,0s}
+.shoot{position:fixed;top:var(--y);left:110%;width:160px;height:2px;z-index:-1;background:linear-gradient(90deg,#fff,transparent);rotate:-25deg;animation:shoot 5s var(--d) linear infinite}
+.halo{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px;border-radius:50%;z-index:8;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(#00c9f23d,transparent 65%);translate:-999px -999px;transition:translate .25s ease-out}
+.w{display:inline-block;white-space:nowrap}
+.l{display:inline-block;animation:wave 2.2s calc(var(--n)*60ms) ease-in-out infinite}
+.card,.tile{transition:transform .15s}
+footer{position:relative;overflow:clip}
+footer::before,footer::after{content:"";position:absolute;left:50%;top:-1950px;width:2000px;height:2000px;margin-left:-1000px;border-radius:44%;background:#030d2726;pointer-events:none;animation:turn 9s linear infinite}
+footer::after{border-radius:41%;animation-duration:13s}
+.rocket{display:none;position:fixed;right:6px;top:10vh;z-index:9;font-size:30px;pointer-events:none}
+@supports (animation-timeline:scroll()){.rocket{display:block;animation:fly linear both;animation-timeline:scroll()}}
+@keyframes curtain{to{clip-path:circle(0 at 50% 50%);visibility:hidden}}
+.intro{clip-path:circle(150% at 50% 50%)}
+@keyframes shoot{0%{translate:0 0;opacity:1}30%,100%{translate:-140vw 65vw;opacity:0}}
+@keyframes wave{0%,60%,100%{translate:0 0}30%{translate:0 -.22em;color:#00c9f2}}
+@keyframes waveInk{0%,60%,100%{translate:0 0}30%{translate:0 -.22em;color:var(--navy)}}
+footer h2 .l{animation-name:waveInk}
+@keyframes fly{from{top:10vh;rotate:135deg}to{top:88vh;rotate:135deg}}
+@media(prefers-reduced-motion:reduce){.intro,.rocket,.shoot,.halo{display:none}}
 </style>
 </head>
 <body>
+<div class="intro" aria-hidden="true"><i></i></div>
+<div class="halo" aria-hidden="true"></div>
+<i class="shoot" style="--y:5%;--d:2s"></i><i class="shoot" style="--y:35%;--d:4.5s"></i>
+<i class="rocket" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.4c3 2.5 4.7 5.8 4.7 9.5 0 1.7-.3 3.3-1 4.9l-1.4 3.3H9.7l-1.4-3.3a13.8 13.8 0 0 1-1-4.9c0-3.7 1.7-7 4.7-9.5Zm0 5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8Z"/><path d="M9.2 15.2 5.3 19.4l.9-5.1 3 .9Zm5.6 0 3.9 4.2-.9-5.1-3 .9Z"/><path d="M10.8 20.6h2.4L12 23.4l-1.2-2.8Z"/></svg></i>
 <div class="progress"></div>
-<header>
-  <a class="brand" href="#">SHEETRAINER <span>CCS LABS</span></a>
-  <nav><a href="#libros">Libros</a><a href="#colab">Cuadernos Colab</a><a href="#tecnologias">Tecnologías</a><a href="#contacto">Contacto</a></nav>
+<header class="hud">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path class="hex" d="M22 2 39 12v20L22 42 5 32V12z"/><path class="link" d="M14 28 22 13l9 17zM22 23v-10M22 23l-8 5M22 23l9 7"/><circle cx="22" cy="13" r="3"/><circle cx="14" cy="28" r="3"/><circle cx="31" cy="30" r="3"/><circle cx="22" cy="23" r="3.5"/></svg>
+    <span class="name">SHEETRAINER <em>CCS LABS</em><small>Fine-Tuning y RAG</small></span>
+  </a>
+  <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i><i></i></button>
+  <nav id="menu">
+    <a href="#libros">Libros</a><a href="#colab">Cuadernos Colab</a><a href="#tecnologias">Tecnologías</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="cta" href="https://wa.me/584241303136?text=Hola,%20Sheetrainer%20CCS%20Labs">Hablemos</a>
 </header>
 
 <main>
@@ -125,7 +189,9 @@ img{max-width:100%}
   <div class="f" style="--x:82%;--y:18%"><div class="logo" style="--dx:20vw;--dy:-20vh"><img src="assets/img/tecnologias/colab.png" alt="Google Colab"></div></div>
   <div class="f" style="--x:5%;--y:74%"><div class="logo" style="--dx:-20vw;--dy:10vh"><img src="assets/img/tecnologias/huggingface.png" alt="Hugging Face"></div></div>
   <div class="f" style="--x:80%;--y:78%"><div class="logo" style="--dx:20vw;--dy:10vh"><img src="assets/img/tecnologias/ollama.png" alt="Ollama"></div></div>
-  <h1><span>Aprende.</span><span>Experimenta.</span><span>Construye.</span></h1>
+  <div class="f" style="--x:20%;--y:82%;animation-delay:-2s"><div class="logo" style="--dx:-10vw;--dy:20vh"><img src="assets/img/tecnologias/kaggle.png" alt="Kaggle"></div></div>
+  <div class="f" style="--x:66%;--y:13%;animation-delay:-1s"><div class="logo" style="--dx:10vw;--dy:-25vh"><img class="wide" src="assets/img/tecnologias/unsloth.png" alt="Unsloth"></div></div>
+  <h1><span><b>Aprende.</b></span><span><b>Experimenta.</b></span><span><b>Construye.</b></span></h1>
   <a class="btn" href="#libros">Descubrir</a>
 </section>
 
@@ -135,16 +201,18 @@ img{max-width:100%}
     <h2>Fine-Tuning con Python</h2>
     <p>Libro digital en PDF de Jhommis Carvajal.</p>
     <div class="tags"><b>Datos</b><b>LoRA y QLoRA</b><b>Modelos abiertos</b><b>Evaluación</b><b>FastAPI</b><b>Proyectos</b></div>
-    <a class="btn" href="https://wa.me/584241303136?text=Hola%2C%20quiero%20informacion%20sobre%20Fine-Tuning%20con%20Python">Solicitar el libro</a>
+    <a class="btn" href="https://wa.me/584241303136?text=Hola,%20quiero%20informacion%20sobre%20Fine-Tuning%20con%20Python">Solicitar el libro</a>
   </div>
 </section>
+
+<div class="band" aria-hidden="true"><div>Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ </div></div>
 
 <section class="colab" id="colab">
   <h2>Tu notebook a medida</h2>
   <div class="card" style="--i:0;--bg:#0755b9"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 11.6a8.4 8.4 0 0 1-8.4 8.4H8.2L3.5 22v-5.3a8.4 8.4 0 1 1 17-5.1Z"/><circle cx="8.4" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.6" r=".9" fill="currentColor" stroke="none"/><circle cx="15.6" cy="11.6" r=".9" fill="currentColor" stroke="none"/></svg></i><div><h3>Cuéntanos</h3><p>Tu idea o proyecto.</p></div></div>
   <div class="card" style="--i:1;--bg:#00c9f2;--c:#030d27"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.6 6.4a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/></svg></i><div><h3>Diseñamos</h3><p>Un cuaderno de Colab para ti.</p></div></div>
   <div class="card" style="--i:2;--bg:#fff;--c:#061b49"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8c3 2.4 4.8 5.8 4.8 9.6 0 1.3-.2 2.6-.6 3.8L12 18.6l-4.2-2.4a13.4 13.4 0 0 1-.6-3.8c0-3.8 1.8-7.2 4.8-9.6Z"/><circle cx="12" cy="10" r="1.7"/><path d="M8.1 16.3 5.6 18.9m10.3-2.6 2.5 2.6"/></svg></i><div><h3>Ejecutas</h3><p>Listo para usar y adaptar.</p></div></div>
-  <div class="center"><a class="btn" href="https://wa.me/584241303136?text=Hola%2C%20quiero%20solicitar%20un%20notebook%20personalizado%20de%20Google%20Colab">Solicitar mi notebook</a></div>
+  <div class="center"><a class="btn" href="https://wa.me/584241303136?text=Hola,%20quiero%20solicitar%20un%20notebook%20personalizado%20de%20Google%20Colab">Solicitar mi notebook</a></div>
 </section>
 
 <section class="tech" id="tecnologias">
@@ -161,13 +229,462 @@ img{max-width:100%}
   </div>
 </section>
 
+<div class="band alt" aria-hidden="true"><div>Aprende ✦ Experimenta ✦ Desarrolla ✦ Construye ✦ Crea ✦ Aprende ✦ Experimenta ✦ Desarrolla ✦ Construye ✦ Crea ✦ Aprende ✦ Experimenta ✦ Desarrolla ✦ Construye ✦ Crea ✦ Aprende ✦ Experimenta ✦ Desarrolla ✦ Construye ✦ Crea ✦ </div></div>
+
 <section class="motto"><h2>Aprender haciendo. Crear experimentando.</h2></section>
 </main>
 
 <footer id="contacto">
   <h2>¿Qué quieres crear?</h2>
-  <a class="btn" href="https://wa.me/584241303136?text=Hola%2C%20Sheetrainer%20CCS%20Labs">Hablemos por WhatsApp</a>
+  <a class="btn" href="https://wa.me/584241303136?text=Hola,%20Sheetrainer%20CCS%20Labs">Hablemos por WhatsApp</a>
   <p>© 2026 Sheetrainer CCS Labs. Todos los derechos reservados.</p>
 </footer>
+<script>
+// Estela de chispas que sigue el cursor o el dedo
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let last = 0;
+  addEventListener('pointermove', e => {
+    if (e.timeStamp - last < 35) return;
+    last = e.timeStamp;
+    const p = document.createElement('i');
+    p.className = 'spark';
+    p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:hsl(${185 + Math.random() * 90} 100% 65%)`;
+    document.body.append(p);
+    p.animate([{ opacity: 1 }, { opacity: 0, transform: `translate(${Math.random() * 70 - 35}px, 50px) scale(0)` }], 700).onfinish = () => p.remove();
+  });
+}
+</script>
+<script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Títulos en ola, letra por letra
+  document.querySelectorAll('.txt h2, .colab h2, footer h2').forEach(h => {
+    let n = 0;
+    h.setAttribute('aria-label', h.textContent);
+    h.innerHTML = h.textContent.split(' ').map(w =>
+      `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="l" style="--n:${n++}">${c}</span>`).join('')}</span>`
+    ).join(' ');
+  });
+
+  // Halo que sigue el cursor
+  const halo = document.querySelector('.halo');
+  addEventListener('pointermove', e => halo.style.translate = `${e.clientX}px ${e.clientY}px`);
+
+  // Explosión de colores al hacer clic o tocar
+  document.querySelector('.hero').addEventListener('click', e => {
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement('i'), a = i / 24 * Math.PI * 2, r = 60 + Math.random() * 90;
+      p.className = 'spark';
+      p.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:hsl(${i * 15} 100% 65%)`;
+      document.body.append(p);
+      p.animate([{ opacity: 1 }, { opacity: 0, transform: `translate(${Math.cos(a) * r}px, ${Math.sin(a) * r}px)` }], { duration: 800, easing: 'ease-out' }).onfinish = () => p.remove();
+    }
+  });
+
+  // Cartas en 3D y botones magnéticos
+  const follow = (sel, fn) => document.querySelectorAll(sel).forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      fn(el, (e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; el.style.translate = ''; });
+  });
+  follow('.card, .tile', (el, x, y) => el.style.transform = `perspective(800px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`);
+  follow('.btn', (el, x, y) => el.style.translate = `${x * 16}px ${y * 12}px`);
+}
+</script>
+<canvas id="warBack" aria-hidden="true"></canvas>
+<canvas id="war" aria-hidden="true"></canvas>
+<button id="warBtn" type="button">↻ Repetir batalla</button>
+<style>
+#war,#warBack{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+#war{z-index:5}
+.hero{isolation:isolate}
+#warBtn{position:relative;z-index:6;margin-top:20px;padding:10px 22px;border:2px solid var(--cyan);border-radius:50px;background:transparent;color:var(--cyan);font:700 14px Manrope,Arial,sans-serif;cursor:pointer;transition:scale .2s}
+#warBtn:hover{scale:1.06}
+#warBtn[hidden]{display:none}
+.rocket svg{display:block;width:30px;height:30px}
+#warBack{z-index:-1}
+/* Perforaciones de los logos */
+.tile,.cover{position:relative}
+.hero .f .logo{position:relative}
+.logo canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+</style>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cvs = [document.getElementById('warBack'), document.getElementById('war')];
+  const ctx = cvs.map(c => c.getContext('2d')), btn = document.getElementById('warBtn');
+  const hero = document.querySelector('.hero');
+  hero.append(...cvs, btn);
+  // posición de un elemento medida desde la portada
+  const box = el => { const r = el.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    return { left: r.left - h.left, right: r.right - h.left, top: r.top - h.top, bottom: r.bottom - h.top, width: r.width, height: r.height }; };
+  const rand = (a, b) => a + Math.random() * (b - a), pick = l => l[Math.random() * l.length | 0];
+  let end = 0, W, H, small, ships, shots, bits, rocks, total, reach, time, raid, doomWait, last = 0, frame = 0;
+
+  // Imágenes prefabricadas: así caben muchas naves sin perder fluidez
+  function canvas(w, h, paint) { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d')); return c; }
+  const glow = rgb => canvas(64, 64, g => {
+    const r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, `rgba(${rgb},1)`); r.addColorStop(.4, `rgba(${rgb},.55)`); r.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  });
+  const WHITE = glow('255,245,210'), FIRE = glow('255,130,30'), SMOKE = glow('110,115,135'), BLUE = glow('0,201,242'), RED = glow('255,60,110');
+  const hulls = [0, 1].map(team => canvas(112, 96, g => {
+    g.translate(56, 48); g.scale(2, 2);
+    const fill = g.createLinearGradient(0, -20, 0, 20);
+    (team ? ['#ff7a9c', '#7a1248', '#2a0620'] : ['#ffffff', '#8fb4d6', '#1d3b66']).forEach((c, i) => fill.addColorStop(i / 2, c));
+    g.fillStyle = fill; g.strokeStyle = team ? '#ff4d7d' : '#00c9f2';
+    g.beginPath();
+    (team ? [[24, 0], [-2, 5], [9, 21], [-17, 12], [-12, 0], [-17, -12], [9, -21], [-2, -5]]
+      : [[27, 0], [5, 5], [-8, 19], [-17, 17], [-11, 5], [-17, 0], [-11, -5], [-17, -17], [-8, -19], [5, -5]]).forEach(p => g.lineTo(...p));
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = team ? '#ffd23f' : '#0755b9'; g.beginPath(); g.ellipse(5, 0, 6, 2.6, 0, 0, 7); g.fill();
+  }));
+
+  function start() {
+    total = small ? 16 : 70;
+    ships = Array.from({ length: total }, (_, i) => ({ team: i % 2, x: i % 2 ? rand(W * .5, W) : rand(0, W * .5), y: rand(80, H), a: i % 2 ? Math.PI : 0,
+      v: rand(1.5, 3.4), hp: 3, cool: rand(0, 40), think: 0, phase: rand(0, 7), z: 0, doom: 0 }));
+    rocks = Array.from({ length: small ? 3 : 10 }, () => ({ x: rand(0, W), y: rand(0, H), r: rand(5, 18), v: rand(.3, 1.1), a: 0 }));
+    shots = []; bits = []; time = doomWait = end = 0; raid = 25; volley = 0;
+  }
+  function resize() {
+    W = hero.clientWidth; H = hero.clientHeight; small = W < 700;
+    // en el teléfono, menos píxeles por punto: se ve igual y rinde el doble
+    const d = Math.min(devicePixelRatio || 1, small ? 1 : 1.25);
+    cvs.forEach((c, i) => { c.width = W * d; c.height = H * d; ctx[i].setTransform(d, 0, 0, d, 0, 0); });
+  }
+
+  const add = o => { bits.push({ life: 1, vx: 0, vy: 0, ...o }); if (bits.length > (small ? 200 : 1100)) bits.shift(); };
+  function boom(x, y, l, s, team) {
+    add({ type: 'glow', img: WHITE, x, y, l, size: 110 * s, fade: .09 });
+    for (let i = 0; i < (small ? 6 : 9); i++) add({ type: 'glow', img: FIRE, x: x + rand(-14, 14) * s, y: y + rand(-14, 14) * s, l, size: rand(25, 60) * s, vx: rand(-1, 1), vy: rand(-1, 1), fade: rand(.02, .045) });
+    for (let i = 0; i < (small ? 2 : 4); i++) add({ type: 'smoke', img: SMOKE, x, y, l, size: rand(30, 60) * s, vx: rand(-.6, .6), vy: rand(-.6, .6), fade: .012 });
+    for (let i = 0; i < (small ? 9 : 14); i++) { const a = rand(0, 7), v = rand(2, 8) * s; add({ type: 'spark', x, y, l, vx: Math.cos(a) * v, vy: Math.sin(a) * v, fade: rand(.025, .05) }); }
+    for (let i = 0; i < (small ? 4 : 7); i++) add({ type: 'junk', x, y, l, team, size: rand(3, 8) * s, rot: rand(0, 7), vx: rand(-3, 3), vy: rand(-3, 3), fade: .014 });
+    add({ type: 'ring', x, y, l, size: 70 * s, fade: .04 });
+  }
+
+  // La parte alcanzada se desintegra y se reconstruye
+  function disintegrate(el) {
+    const r = box(el);
+    el.animate([{ opacity: 1 }, { opacity: 1, filter: 'brightness(3)', translate: '-8px 4px', offset: .08 }, { opacity: .05, filter: 'blur(10px)', translate: '8px -4px', offset: .25 },
+      { opacity: .05, filter: 'blur(10px)', offset: .5 }, { opacity: 1 }], { duration: 1500 });
+    for (let i = 0; i < (small ? 40 : 90); i++) {
+      const x = rand(Math.max(r.left, 0), Math.min(r.right, W)), y = rand(Math.max(r.top, 0), Math.min(r.bottom, H));
+      add({ type: 'frag', x, y, hx: x, hy: y, dx: rand(-90, 90), dy: rand(-90, 90), l: 1, fade: .014 });
+    }
+  }
+  let volley = 0;
+  function attack() {
+    const from = pick(ships.filter(s => s.team));
+    if (!from) return;
+    const logos = [...hero.querySelectorAll('.f .logo')];
+    // primero uno a cada logo; después, al azar (incluye el título)
+    const el = volley < logos.length ? logos[volley] : pick([...logos, ...hero.querySelectorAll('h1 b')]);
+    volley++;
+    const a = rand(0, 7);
+    shots.push({ x: from.x, y: from.y, page: el, logo: logos.includes(el), fx: .5 + Math.cos(a) * .27, fy: .5 + Math.sin(a) * .27, l: 1, team: 1, life: 400 });
+  }
+
+  // Perforación: agujero irregular que atraviesa el logo, borde chamuscado y grietas
+  const wounds = new Map();
+  function punch(el, fx, fy, r) {
+    if (end) return;
+    let w = wounds.get(el);
+    if (!w) {
+      const mask = canvas(160, 160, g => g.fillRect(0, 0, 160, 160));
+      const skin = canvas(160, 160, () => {});
+      skin.setAttribute('aria-hidden', 'true');
+      el.append(skin);
+      wounds.set(el, w = { mask, skin, n: 0 });
+    }
+    if (w.n >= 3) return;
+    w.n++;
+    const x = fx * 160, y = fy * 160;
+    const edge = Array.from({ length: 17 }, (_, i) => { const a = i / 17 * 6.283, q = r * rand(.65, 1.3); return [x + Math.cos(a) * q, y + Math.sin(a) * q]; });
+    const path = g => { g.beginPath(); edge.forEach(pt => g.lineTo(...pt)); g.closePath(); };
+    const g = w.skin.getContext('2d');
+    const burn = g.createRadialGradient(x, y, r * .7, x, y, r * 2.4);
+    burn.addColorStop(0, 'rgba(15,10,8,.95)'); burn.addColorStop(.35, 'rgba(70,45,30,.55)'); burn.addColorStop(1, 'rgba(90,70,60,0)');
+    g.fillStyle = burn; g.fillRect(x - r * 2.4, y - r * 2.4, r * 4.8, r * 4.8);
+    g.strokeStyle = 'rgba(20,22,30,.8)'; g.lineWidth = 1.3;
+    for (let i = 0; i < 6; i++) { // grietas quebradas
+      let a = rand(0, 7), d = r;
+      g.beginPath(); g.moveTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
+      for (let j = 0; j < 4; j++) { a += rand(-.35, .35); d += rand(3, r * .7); g.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
+      g.stroke();
+    }
+    path(g); g.strokeStyle = '#2b2f38'; g.lineWidth = 6; g.stroke(); // metal doblado
+    g.save(); g.translate(1.5, 2); path(g); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 1.5; g.stroke(); g.restore(); // brillo del filo
+    const m = w.mask.getContext('2d');
+    m.globalCompositeOperation = 'destination-out'; path(m); m.fill();
+    const url = `url(${w.mask.toDataURL()})`;
+    ['maskImage', 'webkitMaskImage'].forEach(k => el.style[k] = url);
+    ['maskSize', 'webkitMaskSize'].forEach(k => el.style[k] = '100% 100%');
+  }
+
+  function kill(s) {
+    const i = ships.indexOf(s);
+    if (i < 0) return;
+    ships.splice(i, 1);
+    boom(s.x, s.y, s.z > .62 ? 1 : 0, .5 + s.z * .9, s.team);
+  }
+
+  function tick(now) {
+    const k = Math.min((now - last) / 16.7 || 1, 3); last = now; time += k;
+    ctx.forEach(g => g.clearRect(0, 0, W, H));
+
+    // Antes del final ya van cayendo algunas naves
+    const free = ships.filter(s => !s.doom);
+    if (!end && (doomWait -= k) < 0 && free.length > total * .65) {
+      const v = pick(free);
+      v.doom = 100; v.hp = 2;
+      ships.filter(s => s.team !== v.team).sort(() => Math.random() - .5).slice(0, 3)
+        .forEach(s => { s.foe = v; s.think = 90; s.cool = rand(0, 12); });
+      doomWait = 9;
+    }
+    if (!end && (raid -= k) < 0) { attack(); raid = rand(9, 14); }
+    const marks = end ? [] : [...hero.querySelectorAll('.f .logo')].map(el => ({ el, r: box(el) }));
+
+    rocks.forEach(r => {
+      r.x -= r.v * k; r.y += r.v * .25 * k; r.a += .01 * k;
+      if (r.x < -30) { r.x = W + 30; r.y = rand(0, H); }
+      const g = ctx[0]; g.fillStyle = '#4b5578'; g.beginPath();
+      for (let i = 0; i < 7; i++) { const a = r.a + i * .9, q = r.r * (i % 2 ? .7 : 1); g.lineTo(r.x + Math.cos(a) * q, r.y + Math.sin(a) * q); }
+      g.fill();
+    });
+
+    [...ships].forEach(s => {
+      if (s.fuse && (s.fuse -= k) <= 0) return kill(s);
+      if (s.doom && (s.doom += k) > 160) return kill(s);
+      if ((s.think -= k) < 0 || !ships.includes(s.foe)) { s.foe = pick(ships.filter(o => o.team !== s.team)); s.think = rand(80, 220); }
+      const f = s.foe;
+      let aim = s.a, dist = 9999;
+      if (f) { aim = Math.atan2(f.y - s.y, f.x - s.x); dist = Math.hypot(f.x - s.x, f.y - s.y); }
+      let goal = dist < 90 ? aim + 2.3 : aim + Math.sin(time / 30 + s.phase) * .8;
+      if (s.x < 0 || s.x > W || s.y < 70 || s.y > H - 20) goal = Math.atan2(H / 2 - s.y, W / 2 - s.x);
+      s.a += Math.max(-.06, Math.min(.06, Math.atan2(Math.sin(goal - s.a), Math.cos(goal - s.a)))) * k;
+      s.z = .5 + .5 * Math.sin(time / 260 + s.phase); // las naves pasan del fondo al frente
+      const l = s.z > .62 ? 1 : 0, sc = (.3 + s.z * .7) * (small ? .7 : 1);
+      s.x += Math.cos(s.a) * s.v * (.6 + s.z * .6) * k;
+      s.y += Math.sin(s.a) * s.v * .6 * k;
+      if ((s.cool -= k) < 0 && f) {
+        const hunting = f.doom > 0;
+        shots.push({ x: s.x, y: s.y, to: hunting || Math.random() < .6 ? f : null, vx: Math.cos(aim) * 11, vy: Math.sin(aim) * 11, l, team: s.team, life: hunting ? 120 : 45 });
+        s.cool = hunting ? rand(14, 30) : rand(50, 140);
+      }
+      if ((s.hp < 2 || s.doom) && Math.random() < .25) add({ type: 'smoke', img: s.doom ? FIRE : SMOKE, x: s.x, y: s.y, l, size: 18 * sc, fade: .04 });
+      const g = ctx[l];
+      g.save(); g.globalAlpha = l ? 1 : .75; g.translate(s.x, s.y); g.rotate(s.a); g.scale(sc, sc);
+      g.drawImage(s.team ? RED : BLUE, -36 - Math.random() * 8, -9, 28, 18);
+      g.drawImage(hulls[s.team], -28, -24, 56, 48);
+      g.restore();
+    });
+
+    shots = shots.filter(b => {
+      let tx, ty;
+      if (b.page) { const r = box(b.page); tx = r.left + r.width * b.fx; ty = r.top + r.height * b.fy; }
+      else if (b.to && ships.includes(b.to)) { tx = b.to.x; ty = b.to.y; }
+      if (tx !== undefined) {
+        const d = Math.hypot(tx - b.x, ty - b.y), v = b.page ? 13 : 12;
+        if (d < 16) {
+          if (b.logo) { boom(b.x, b.y, 1, .45, 0); punch(b.page, b.fx, b.fy, rand(15, 21)); }
+          else if (b.page) { boom(b.x, b.y, 1, 1.2, 0); disintegrate(b.page); b.page.style.rotate = rand(-3, 3) + 'deg'; }
+          else {
+            const hit = b.to;
+            boom(b.x, b.y, hit.z > .62 ? 1 : 0, .2, hit.team);
+            if (--hit.hp <= 0 && hit.doom) kill(hit); else hit.hp = Math.max(hit.hp, 1);
+          }
+          return false;
+        }
+        b.vx = (tx - b.x) / d * v; b.vy = (ty - b.y) / d * v;
+      }
+      b.x += b.vx * k; b.y += b.vy * k;
+      // un láser del frente que cruza un logo también lo perfora
+      const m = !b.page && b.l && marks.find(o => b.x > o.r.left && b.x < o.r.right && b.y > o.r.top && b.y < o.r.bottom);
+      if (m && Math.random() < .35) {
+        punch(m.el, (b.x - m.r.left) / m.r.width, (b.y - m.r.top) / m.r.height, rand(8, 12));
+        boom(b.x, b.y, 1, .18, 0);
+        return false;
+      }
+      const g = ctx[b.l];
+      g.strokeStyle = b.page ? '#ffd23f' : b.team ? '#ff3d6e' : '#38e0ff'; g.lineWidth = b.page ? 6 : b.l ? 2.5 : 1.5;
+      g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx * 2, b.y - b.vy * 2); g.stroke();
+      return (b.life -= k) > 0;
+    });
+
+    bits = bits.filter(p => {
+      if ((p.life -= p.fade * k) <= 0) return false;
+      const g = ctx[p.l];
+      if (p.type === 'frag') { const o = Math.sin((1 - p.life) * Math.PI); p.x = p.hx + p.dx * o; p.y = p.hy + p.dy * o; }
+      else { p.x += p.vx * k; p.y += p.vy * k; }
+      g.globalAlpha = p.life;
+      if (p.img) {
+        const z = p.size * (1.6 - p.life * .6);
+        if (p.type === 'glow') g.globalCompositeOperation = 'lighter';
+        g.drawImage(p.img, p.x - z / 2, p.y - z / 2, z, z);
+      } else if (p.type === 'ring') {
+        g.strokeStyle = '#ffb45a'; g.lineWidth = 3 * p.life; g.beginPath(); g.arc(p.x, p.y, p.size * (1 - p.life) + 4, 0, 7); g.stroke();
+      } else if (p.type === 'spark') {
+        g.strokeStyle = '#ffe08a'; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 2, p.y - p.vy * 2); g.stroke();
+      } else if (p.type === 'junk') {
+        p.rot += .15 * k; g.fillStyle = p.team ? '#c2386a' : '#9fc4e8';
+        g.beginPath(); [0, 2.1, 3.9].forEach(a => g.lineTo(p.x + Math.cos(p.rot + a) * p.size, p.y + Math.sin(p.rot + a) * p.size)); g.fill();
+      } else { g.fillStyle = '#38e0ff'; g.fillRect(p.x - 2, p.y - 2, 4, 4); }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+      return true;
+    });
+
+    if (end && !ships.length && !bits.length && !shots.length) { frame = 0; ctx.forEach(g => g.clearRect(0, 0, W, H)); restore(); return; }
+    frame = requestAnimationFrame(tick);
+  }
+
+  // Al terminar, la página vuelve a quedar entera: sin agujeros ni restos
+  function restore() {
+    wounds.forEach(w => w.skin.remove());
+    wounds.clear();
+    hero.querySelectorAll('.f .logo').forEach(el => {
+      el.style.maskImage = ''; el.style.webkitMaskImage = ''; el.style.maskSize = ''; el.style.webkitMaskSize = '';
+    });
+    hero.querySelectorAll('h1 b').forEach(el => { el.style.rotate = ''; });
+  }
+
+  function finish() {
+    if (end) return;
+    end = 1;
+    ships.forEach(s => s.fuse = rand(1, 45));
+    for (let i = 0; i < 6; i++) boom(rand(0, W), rand(80, H), 1, 1.5, i % 2);
+    setTimeout(() => btn.hidden = false, 900);
+    setTimeout(restore, 1400);
+  }
+
+  btn.hidden = true;
+  btn.textContent = '↻ Repetir batalla';
+  btn.onclick = () => { restore(); start(); btn.hidden = true; last = performance.now(); if (!frame) frame = requestAnimationFrame(tick); };
+  addEventListener('scroll', () => { if (scrollY > 8) finish(); }, { passive: true });
+  addEventListener('resize', resize);
+  resize(); start(); frame = requestAnimationFrame(tick); setTimeout(finish, 3000);
+})();
+</script>
+<dialog id="info" aria-labelledby="infoName">
+  <button type="button" class="x" aria-label="Cerrar">✕</button>
+  <div class="logo" id="infoLogo"></div>
+  <h3 id="infoName"></h3>
+  <h4>Para RAG</h4><p id="infoRag"></p>
+  <h4>Para Fine-Tuning</h4><p id="infoFt"></p>
+</dialog>
+<style>
+.tile{cursor:pointer}
+.tile::after{content:"Toca para saber más";font-size:13px;color:#00c9f2}
+.tile:focus-visible{outline:3px solid #00c9f2;outline-offset:-6px}
+#info{margin:auto;width:min(440px,92vw);max-height:88vh;overflow:auto;padding:32px;border:3px solid #00c9f2;border-radius:28px;background:#fff;color:#061b49;box-shadow:0 0 70px #00c9f288}
+#info[open]{animation:popin .45s cubic-bezier(.2,1.4,.4,1)}
+#info::backdrop{background:#030d27cc;backdrop-filter:blur(6px)}
+#info .logo{width:76px;height:76px;box-shadow:0 6px 20px #06319c33;margin-bottom:14px}
+#info h3{font-size:28px}
+#info h4{margin-top:18px;color:#0755b9;font-family:Unbounded,sans-serif;font-size:14px}
+#info .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:#edf7ff;color:#061b49;font-size:16px;cursor:pointer}
+@keyframes popin{from{opacity:0;scale:.6;translate:0 60px}}
+</style>
+<script>
+(() => {
+  // [para RAG, para Fine-Tuning]
+  const INFO = {
+    'Python': ['Une todo el sistema: leer documentos, dividirlos, crear embeddings y buscar, con librerías como LangChain o LlamaIndex.', 'Prepara los datos y ejecuta el entrenamiento con librerías como Transformers, PEFT y TRL.'],
+    'Google Colab': ['Permite armar y probar un prototipo completo en un cuaderno, sin instalar nada en tu equipo.', 'Ofrece GPU en la nube para entrenar modelos pequeños con LoRA o QLoRA. El uso gratuito tiene límites.'],
+    'Kaggle': ['Sus conjuntos de datos públicos sirven para crear y probar una base de conocimiento.', 'Aporta datos para entrenar y cuadernos con GPU, sujetos a una cuota de uso.'],
+    'Hugging Face': ['Reúne modelos de embeddings y de reordenamiento para encontrar los fragmentos más relevantes.', 'Ofrece modelos base abiertos, datos, librerías y un lugar donde publicar tu modelo ajustado.'],
+    'Unsloth': ['No construye el sistema RAG, pero permite ajustar el modelo que responde o el de embeddings.', 'Entrena con LoRA y QLoRA más rápido y con menos memoria de GPU.'],
+    'Ollama': ['Ejecuta modelos de lenguaje y de embeddings en tu equipo, para que tus documentos no tengan que salir de él.', 'No entrena modelos: sirve para ejecutar y probar tu modelo ya ajustado, por ejemplo en formato GGUF.']
+  };
+  const box = document.getElementById('info'), put = (id, text) => document.getElementById(id).textContent = text;
+  document.querySelectorAll('.tile').forEach(tile => {
+    const name = tile.querySelector('h3').textContent;
+    tile.tabIndex = 0;
+    tile.setAttribute('role', 'button');
+    const open = () => {
+      put('infoName', name); put('infoRag', INFO[name][0]); put('infoFt', INFO[name][1]);
+      document.getElementById('infoLogo').innerHTML = tile.querySelector('.logo').innerHTML;
+      box.showModal();
+    };
+    tile.addEventListener('click', open);
+    tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+  box.querySelector('.x').onclick = () => box.close();
+  box.addEventListener('click', e => {
+    const r = box.getBoundingClientRect();
+    if (e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) box.close();
+  });
+})();
+</script>
+<style>
+/* ===== Barra superior ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+html{scroll-padding-top:90px}
+.tech{scroll-margin-top:-90px}
+header.hud{inset:calc(10px + env(safe-area-inset-top,0px)) 0 auto;margin:auto;width:min(1180px,96%);flex-wrap:nowrap;align-items:center;gap:16px;padding:9px 12px;border:1.5px solid transparent;border-radius:22px;background:linear-gradient(#04112fe8,#04112fe8) padding-box,conic-gradient(from var(--ang),#00c9f222,#00c9f2,#00c9f222 30%,#8b5cf6 65%,#00c9f222) border-box;box-shadow:0 10px 35px #0006,0 0 24px #00c9f233;animation:ang 5s linear infinite;transition:width .4s,padding .4s}
+header.hud.small{width:min(1040px,94%);padding:5px 10px}
+.hud .brand{display:flex;align-items:center;gap:10px}
+.hud svg{width:42px;height:42px;flex:none}
+.hud svg .hex{fill:#0755b955;stroke:#00c9f2;stroke-width:1.5}
+.hud svg .link{fill:none;stroke:#7df5ff;stroke-width:1.3;stroke-dasharray:4 3;animation:data 1s linear infinite}
+.hud svg circle{fill:#fff;animation:node 1.6s ease-in-out infinite alternate}
+.hud svg circle:nth-of-type(even){animation-delay:-.8s}
+.hud .brand .name{color:#fff;font-size:13px}
+.hud .name em{font-style:normal;color:#00c9f2}
+.hud small{display:block;font:700 11px Manrope,sans-serif;color:#9fc4e8;margin-top:2px}
+.hud nav{display:flex;position:relative;gap:4px;margin-left:auto}
+.hud nav::before{content:"";position:absolute;left:8%;right:8%;bottom:5px;height:1px;background:linear-gradient(90deg,#00c9f244 40%,#fff,#00c9f244 60%) 0/250%;animation:data2 2.5s linear infinite}
+.hud nav a{white-space:nowrap;position:relative;padding:8px 13px 15px;border-radius:12px;font-weight:700;font-size:14px;color:#cfe4ff;transition:background .2s,color .2s}
+.hud nav a::after{content:"";position:absolute;left:calc(50% - 4px);bottom:1.5px;width:8px;height:8px;border-radius:50%;background:#04112f;border:1.5px solid #00c9f2;transition:background .2s,box-shadow .2s,scale .2s}
+.hud nav a:hover,.hud nav a.on{background:#00c9f21f;color:#fff}
+.hud nav a:hover::after,.hud nav a.on::after{background:#00c9f2;box-shadow:0 0 12px 3px #00c9f2;scale:1.3}
+.hud .cta{background:linear-gradient(90deg,#00c9f2,#b69cff,#00c9f2) 0/200%;color:#030d27;font-weight:800;font-size:14px;padding:10px 20px;border-radius:14px;animation:data2 3s linear infinite}
+.hud .burger{display:none;margin-left:auto;width:44px;height:44px;border:1px solid #00c9f266;border-radius:14px;background:#00c9f214;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger i{width:20px;height:2px;background:#fff;transition:transform .25s,opacity .25s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1040px){
+ .hud .burger{display:flex}
+ .hud .cta{display:none}
+ .hud nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;width:auto;margin:0;flex-direction:column;padding:10px;background:#04112ff7;border:1px solid #00c9f266;border-radius:18px}
+ .hud nav.open{display:flex}
+ .hud nav::before{display:none}
+ .hud nav a{padding:13px 16px 13px 36px;font-size:15px}
+ .hud nav a::after{left:14px;bottom:calc(50% - 4px)}
+}
+@media(max-width:700px){
+ /* El mismo brillo, con menos píxeles que repintar en cada cuadro */
+ h1 span:nth-child(odd) b{animation-timing-function:cubic-bezier(.2,1.5,.4,1),steps(24)}
+ .hero::before{filter:blur(18px)}
+ .hero::after{filter:blur(55px)}
+ .cover{animation-timing-function:ease-in-out,steps(18)}
+ header.hud{animation-timing-function:steps(40)}
+ .hud .cta,.hud nav::before{animation-timing-function:steps(24)}
+}
+@keyframes ang{to{--ang:360deg}}
+@keyframes data{to{stroke-dashoffset:-14}}
+@keyframes data2{to{background-position:250% 0}}
+@keyframes node{to{opacity:.3}}
+</style>
+<script>
+(() => {
+  const bar = document.querySelector('.hud'), btn = bar.querySelector('.burger'), menu = bar.querySelector('nav');
+  const toggle = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.onclick = () => toggle(!menu.classList.contains('open'));
+  menu.addEventListener('click', () => toggle(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false); });
+  addEventListener('scroll', () => bar.classList.toggle('small', scrollY > 40), { passive: true });
+  // Ilumina en el menú la sección que estás viendo
+  const links = [...menu.querySelectorAll('a')];
+  const spy = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.hero,#libros,#colab,#tecnologias,#contacto').forEach(el => spy.observe(el));
+})();
+</script>
 </body>
 </html>
