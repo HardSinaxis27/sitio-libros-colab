@@ -19,6 +19,9 @@ necesita build.
 
 La cabecera es fija. En pantallas de hasta 900 px el menú se despliega con el botón de hamburguesa.
 
+Antes del pie hay una banda de cierre con el botón grande de WhatsApp, que abre el chat con el
+mensaje ya escrito.
+
 ## Identidad
 
 - Paleta medida de las placas de marca: azul profundo `#0B3085`, azul medio `#1E65C9`, cian

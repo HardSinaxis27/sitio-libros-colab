@@ -126,6 +126,18 @@ const NUMERO_WHATSAPP = "584241303136";
     });
   }
 
+  /* ---------- Botón de la banda de cierre ---------- */
+  const ctaCierre = document.getElementById("cta-cierre");
+  if (ctaCierre) {
+    ctaCierre.setAttribute(
+      "href",
+      "https://wa.me/" + NUMERO_WHATSAPP + "?text=" +
+        encodeURIComponent("Hola, vengo de la web de Sheetrainer. Quiero saber más.")
+    );
+    ctaCierre.setAttribute("target", "_blank");
+    ctaCierre.setAttribute("rel", "noopener");
+  }
+
   /* ---------- Botón flotante ---------- */
   const flotante = document.getElementById("flotante");
   if (flotante) {
