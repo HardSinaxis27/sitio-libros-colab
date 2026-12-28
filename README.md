@@ -1,81 +1,82 @@
-# Sheetrainer · CCS Labs — sitio de dos servicios
+# Sheetrainer · CCS Labs
 
-Sitio estático de dos servicios: **Libros Digitales** (conocimiento que puedes aplicar) y
-**Cuadernos Notebook de Colab** (herramientas para experimentar y crear). HTML, CSS y JavaScript
-planos. Sin frameworks, sin build, sin dependencias, sin fuentes externas ni CDN. Se publica tal
-cual en GitHub Pages o Netlify.
+Sitio de una sola página con secciones y anclas. Dos servicios: **Libros Digitales**
+(conocimiento que puedes aplicar) y **Cuadernos Notebook de Colab** (herramientas para experimentar
+y crear).
+
+HTML, CSS y JavaScript planos. Sin frameworks, sin build, sin dependencias, sin fuentes externas ni
+CDN. Se publica tal cual en GitHub Pages o Netlify.
+
+## Dónde está publicado
+
+GitHub Pages: https://hardsinaxis27.github.io/sitio-libros-colab/ — repo
+`HardSinaxis27/sitio-libros-colab`, rama `main`, raíz. La migración a Netlify queda para después y no
+necesita build.
+
+## Secciones (anclas)
+
+`#inicio` · `#servicios` · `#libros` · `#colab` · `#tecnologias` · `#nosotros` · `#contacto`
+
+La cabecera es fija. En pantallas de hasta 900 px el menú se despliega con el botón de hamburguesa.
 
 ## Identidad
 
 - Paleta medida de las placas de marca: azul profundo `#0B3085`, azul medio `#1E65C9`, cian
   `#2BC6EF`, amarillo `#F0C60F`, naranja `#DC7C22`, fondo `#F4F7FC`, texto `#0A1A3C`.
-- Cuerpo claro; cabecera, portada y pie en azul profundo. El cian y el naranja quedan en acentos
-  finos (bordes, subrayados, marcadores). El amarillo va en los botones principales y en el precio.
-- Texto sobre amarillo siempre en azul profundo (nunca blanco). Todas las combinaciones usadas
-  pasan AA: se verificaron una por una.
-- Logo: recorte del triángulo de la placa de marca, con fondo transparente (`assets/img/logo-150.png`,
-  `assets/img/favicon.png`). La frase del pie es "Tecnología con propósito humano".
-- Nombres de los servicios, tal como los fijó Oreo: "Libros Digitales" y "Cuadernos Notebook de Colab".
+- Cuerpo claro; portada, sección de tecnologías, pie y cabecera en azul profundo. El cian y el
+  naranja quedan en acentos finos. El amarillo va en los botones principales.
+- Texto sobre amarillo siempre en azul profundo (nunca blanco). Todas las combinaciones usadas pasan
+  AA.
+- Logo: recorte del triángulo de la placa de marca, con fondo transparente
+  (`assets/img/logo-150.png`, `assets/img/favicon.png`).
+- Nombre: **SHEETRAINER** con una sola T, como el logo. La frase del pie es "Tecnología con propósito
+  humano".
 
 ## Archivos
 
 ```
-index.html              Inicio: qué es el sitio y los dos servicios
-libros.html             Grilla de libros con portada, sinopsis, precio y botón de compra
-cuadernos.html          Servicio de cuadernos: qué es, qué incluye, ejemplos, cómo se pide y formulario
-contacto.html           Canales de contacto
-assets/css/estilos.css  Todo el estilo, con variables de color al inicio
-assets/js/sitio.js      Año del pie y bloqueo del formulario mientras no esté conectado
-assets/img/*.svg        Portadas y capturas de relleno
+index.html                    la página completa
+assets/css/estilos.css        hoja única
+assets/js/sitio.js            menú, aparición suave, formulario a WhatsApp
+assets/img/portada-fine-tuning.webp   portada del libro (1092 px, 148 KB)
+assets/img/portada-fine-tuning.jpg    respaldo para navegadores sin WebP (900 px)
+assets/img/red-nodos.svg      ilustración de la portada (red de nodos)
+assets/img/franja-libros.svg  franja ilustrada de la tarjeta de libros
+assets/img/franja-colab.svg   franja ilustrada de la tarjeta de cuadernos
+assets/img/tecnologias/*.png  logos de la sección de tecnologías
+assets/img/logo-150.png       logo con transparencia
+assets/img/favicon.png        favicon
+netlify.toml                  configuración para Netlify, sin build
+.nojekyll                     para que GitHub Pages no procese el sitio con Jekyll
 ```
 
-## Dónde está publicado
+## El formulario y WhatsApp
 
-GitHub Pages: https://hardsinaxis27.github.io/sitio-libros-colab/ (repo `HardSinaxis27/sitio-libros-colab`,
-rama `main`, raíz). La migración a Netlify queda para después, y no necesita build.
+El formulario no envía nada a ningún servidor. Toma el nombre, el servicio y el mensaje, arma el
+texto y abre WhatsApp con `wa.me`. El número está en una constante al principio de
+`assets/js/sitio.js`:
 
-- **Arrastrar y soltar**: en app.netlify.com, "Add new site" → "Deploy manually" y se arrastra esta
-  carpeta completa. `index.html` queda en la raíz del sitio.
-- **Desde un repositorio**: repositorio con estos archivos en la raíz, build command vacío y publish
-  directory `.`. El archivo `netlify.toml` ya lo deja configurado.
+```js
+const NUMERO_WHATSAPP = "584241303136";
+```
 
-Rutas: todas son relativas (`assets/css/estilos.css`, `libros.html`), así que el sitio funciona igual
-en la raíz del dominio, en una subcarpeta o abriendo `index.html` desde el disco.
+Formato: código de país + número, sin `+`, sin espacios ni guiones. El botón flotante usa la misma
+constante.
 
-## Qué falta antes de publicar
+## Contenido pendiente
 
-Todo lo marcado con borde punteado en el sitio (`data-placeholder`) es relleno:
-
-- Nombre del sitio (aparece en el encabezado y en el pie de las cuatro páginas).
-- Portadas de los libros y las capturas de los cuadernos.
-- Títulos, autores, sinopsis y precios de los libros que no sean "Fine-Tuning con Python".
-- Sinopsis y precio de "Fine-Tuning con Python" (no se inventaron).
-- Formato de venta: digital, impreso o los dos.
-- Alcance, tiempos y precios del servicio de cuadernos; la lista de "qué incluye" es un borrador.
-- Correo, número de WhatsApp, horario y tiempo de respuesta.
-
-## Lo que está pendiente de conectar
-
-- **Compra de libros**: los botones están desactivados y marcados. Falta definir cómo se cobra
-  (pasarela propia o un vendedor con pago embebido) y a dónde apunta cada botón.
-- **Formulario de pedido**: no envía a ningún lado. El JavaScript lo frena y avisa que no se envió
-  nada. Falta conectarlo a un servicio de formularios o a un correo.
+- Sinopsis y precio del libro: hoy la sinopsis es el subtítulo de la portada y el precio se consulta.
+- Portadas de los cuadernos y capturas de ejemplo: todavía no hay.
+- Dominio propio, si lo quieren.
 
 ## Decisiones técnicas
 
-- Tipografía del sistema, sin descargas: carga rápido y no depende de terceros.
-- Un solo CSS con variables; colores de marca en `:root`.
-- Responsive revisado a 360 px y a 1280 px. Sin `vh` en el alto, para que nada dependa del tamaño de la ventana.
-- Accesibilidad: salto al contenido, foco visible, `aria-current` en la navegación, etiquetas en
-  todos los campos, `alt` en todas las imágenes, contraste alto y un aviso de estado con `tabindex="-1"`
-  para que el lector de pantalla lo anuncie.
-- Movimiento: los bloques aparecen con `IntersectionObserver` en 200 ms. Si el sistema pide menos
-  movimiento (`prefers-reduced-motion`), aparecen de una y las tarjetas no se levantan.
-- Los iconos de las tarjetas son SVG en línea: no hay peticiones extra ni imágenes que descargar.
-- Peso total de la página: CSS 13 KB, JS 2 KB, logo 28 KB, portadas y capturas de muestra SVG de
-  2 KB cada una. No hay ninguna imagen por encima de 30 KB.
-- La portada lleva una ilustración SVG en línea (un cuaderno abierto con celdas de código y una curva
-  de datos). No es una foto: cuando Oreo elija la imagen real, se reemplaza el bloque `.portada__imagen`.
-- Las portadas y capturas de muestra están en tonos de la marca para que la grilla se lea como algo
-  intencional y no como restos de otro diseño.
-- En el teléfono las fichas de libro van en dos columnas a partir de 600 px de ancho hacia abajo.
+- Accesibilidad: salto al contenido, foco visible, `aria-current` en la navegación, etiquetas en todos
+  los campos, `aria-expanded` en el menú, `alt` en las imágenes con contenido y texto alternativo
+  vacío en las decorativas, contraste AA y un estado con `aria-live` para el formulario.
+- Movimiento: los bloques aparecen con `IntersectionObserver` en 200 ms. Con
+  `prefers-reduced-motion` aparecen de una, las tarjetas no se levantan y el scroll no se suaviza.
+- Peso: CSS 16 KB, JS 6 KB, portada 148 KB en WebP (175 KB el respaldo JPEG), el resto SVG y PNG de
+  pocos KB. Ninguna imagen pasa de 200 KB.
+- La portada del libro se muestra entera, sin recortar ni deformar, sobre un fondo azul del mismo
+  tono.

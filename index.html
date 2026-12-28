@@ -3,177 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio · Sheetrainer CCS Labs</title>
-<meta name="description" content="Libros digitales y cuadernos Notebook de Google Colab hechos a la medida.">
+<title>Sheetrainer · CCS Labs — Libros digitales y cuadernos de Colab</title>
+<meta name="description" content="Libros digitales de tecnología y cuadernos Notebook de Google Colab armados para tu proyecto. Sheetrainer, CCS Labs.">
 <meta name="theme-color" content="#0B3085">
 <link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header class="encabezado">
-  <div class="encabezado__interior">
-    <a class="marca" href="index.html">
-      <img class="marca__logo" src="assets/img/logo-150.png" alt="" width="38" height="27">
-      <span class="marca__texto">
-        <span class="marca__nombre">SHEETRAINER</span>
-        <span class="marca__sub">CCS LABS</span>
-      </span>
+
+<header class="cabecera" id="cabecera">
+  <div class="cabecera__interior">
+    <a class="marca" href="#inicio">
+      <img class="marca__logo" src="assets/img/logo-150.png" alt="" width="40" height="40">
+      <span class="marca__texto"><strong>SHEETRAINER</strong><span>CCS LABS</span></span>
     </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="index.html" aria-current="page">Inicio</a>
-      <a href="libros.html">Libros</a>
-      <a href="cuadernos.html">Cuadernos Notebook</a>
-      <a href="contacto.html">Contacto</a>
+    <button class="hamburguesa" id="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Secciones">
+      <ul class="menu__lista">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#libros">Libros digitales</a></li>
+        <li><a href="#colab">Cuadernos Colab</a></li>
+        <li><a href="#tecnologias">Tecnologías</a></li>
+      </ul>
+      <a class="boton boton--primario boton--chico menu__cta" href="#contacto">Contactar</a>
     </nav>
   </div>
 </header>
+
 <main id="contenido">
 
-  <section class="portada">
-    <div class="contenedor portada__interior">
-      <div class="portada__texto revelar">
-        <p class="portada__antetitulo">Libros Digitales · Cuadernos Notebook de Colab</p>
+  <section class="hero" id="inicio">
+    <div class="contenedor hero__interior">
+      <div class="hero__texto revelar">
+        <p class="antetitulo antetitulo--claro">Laboratorio de aprendizaje e innovación</p>
         <h1>Aprende, experimenta y <span class="destaque">aplica</span></h1>
-        <p class="portada__bajada">Libros digitales para llevar el conocimiento a la práctica y cuadernos
-          Notebook de Colab armados para tu proyecto. Lo que aprendés, lo usás.</p>
+        <p class="hero__bajada">Libros digitales para llevar la teoría a la práctica y cuadernos Notebook de Google Colab armados para tu proyecto. Lo que aprendes, lo usas.</p>
         <div class="acciones">
-          <a class="boton boton--primario" href="libros.html">Ver los libros</a>
-          <a class="boton boton--claro" href="cuadernos.html">Pedir un cuaderno</a>
+          <a class="boton boton--primario" href="#libros">Explorar libros</a>
+          <a class="boton boton--claro" href="#colab">Personalizar mi Colab</a>
         </div>
       </div>
-      <div class="portada__imagen">
-        <svg viewBox="0 0 560 420" role="img" aria-label="Ilustración: un cuaderno abierto con celdas de código y una curva de datos con nodos" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#2BC6EF" stop-opacity=".26"/>
-              <stop offset="1" stop-color="#2BC6EF" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="hoja" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".17"/>
-              <stop offset="1" stop-color="#FFFFFF" stop-opacity=".07"/>
-            </linearGradient>
-            <linearGradient id="lomo" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#0A1A3C" stop-opacity="0"/>
-              <stop offset=".5" stop-color="#0A1A3C" stop-opacity=".38"/>
-              <stop offset="1" stop-color="#0A1A3C" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="280" cy="216" rx="240" ry="184" fill="url(#halo)"/>
-          <ellipse cx="280" cy="372" rx="190" ry="13" fill="#06122B" fill-opacity=".38"/>
-          <path d="M66 368 L278 352 L278 360 L66 376 Z" fill="#DCE8FA" fill-opacity=".14"/>
-          <path d="M282 352 L494 368 L494 376 L282 360 Z" fill="#DCE8FA" fill-opacity=".14"/>
-          <path d="M66 104 L278 88 L278 352 L66 368 Z" fill="url(#hoja)" stroke="#2BC6EF" stroke-opacity=".5" stroke-width="2"/>
-          <path d="M282 88 L494 104 L494 368 L282 352 Z" fill="url(#hoja)" stroke="#2BC6EF" stroke-opacity=".5" stroke-width="2"/>
-          <rect x="268" y="86" width="24" height="268" fill="url(#lomo)"/>
-          <g transform="translate(66,104) skewY(-4.31)">
-            <rect x="16" y="30" width="180" height="44" rx="7" fill="#2BC6EF" fill-opacity=".18" stroke="#2BC6EF" stroke-opacity=".45"/>
-            <path d="M31 44 l12 7 -12 7 z" fill="#2BC6EF"/>
-            <rect x="54" y="41" width="86" height="6" rx="3" fill="#DCE8FA" fill-opacity=".65"/>
-            <rect x="54" y="55" width="52" height="6" rx="3" fill="#DCE8FA" fill-opacity=".34"/>
-            <rect x="16" y="84" width="180" height="44" rx="7" fill="#2BC6EF" fill-opacity=".11" stroke="#2BC6EF" stroke-opacity=".3"/>
-            <rect x="31" y="97" width="70" height="6" rx="3" fill="#DCE8FA" fill-opacity=".5"/>
-            <rect x="31" y="111" width="110" height="6" rx="3" fill="#DCE8FA" fill-opacity=".3"/>
-            <rect x="16" y="138" width="180" height="44" rx="7" fill="#2BC6EF" fill-opacity=".11" stroke="#2BC6EF" stroke-opacity=".3"/>
-            <rect x="31" y="151" width="94" height="6" rx="3" fill="#DCE8FA" fill-opacity=".5"/>
-            <rect x="31" y="165" width="46" height="6" rx="3" fill="#DCE8FA" fill-opacity=".3"/>
-            <rect x="16" y="200" width="122" height="6" rx="3" fill="#DCE8FA" fill-opacity=".22"/>
-            <rect x="16" y="214" width="74" height="6" rx="3" fill="#DCE8FA" fill-opacity=".15"/>
-          </g>
-          <g transform="translate(282,88) skewY(4.31)">
-            <line x1="22" y1="232" x2="192" y2="232" stroke="#2BC6EF" stroke-opacity=".38" stroke-width="2"/>
-            <line x1="22" y1="232" x2="22" y2="46" stroke="#2BC6EF" stroke-opacity=".38" stroke-width="2"/>
-            <g stroke="#DCE8FA" stroke-opacity=".13" stroke-width="1.5" stroke-dasharray="3 7">
-              <line x1="22" y1="190" x2="192" y2="190"/>
-              <line x1="22" y1="144" x2="192" y2="144"/>
-              <line x1="22" y1="98" x2="192" y2="98"/>
-            </g>
-            <path d="M22 200 L62 176 L100 188 L140 124 L176 80" fill="none" stroke="#2BC6EF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="62" cy="176" r="4.5" fill="#2BC6EF"/>
-            <circle cx="100" cy="188" r="4.5" fill="#2BC6EF"/>
-            <circle cx="140" cy="124" r="4.5" fill="#2BC6EF"/>
-            <circle cx="176" cy="80" r="13" fill="#F0C60F" fill-opacity=".2"/>
-            <circle cx="176" cy="80" r="6.5" fill="#F0C60F"/>
-          </g>
-        </svg>
+      <div class="hero__visual revelar">
+        <div class="panel">
+          <img class="panel__red" src="assets/img/red-nodos.svg" alt="" width="520" height="420">
+          <p class="panel__pie"><span class="punto"></span> Datos · modelo · resultado</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="contenedor">
+  <section class="seccion" id="servicios">
+    <div class="contenedor">
+      <p class="antetitulo">Servicios</p>
+      <h2>Dos formas de trabajar con nosotros</h2>
+      <p class="bajada">Un libro para entender el tema, un cuaderno para resolverlo con tus datos. Se pueden usar por separado.</p>
+      <div class="servicios">
+        <article class="servicio revelar">
+          <div class="servicio__franja servicio__franja--libros" aria-hidden="true"></div>
+          <div class="servicio__cuerpo">
+            <h3>Libros Digitales</h3>
+            <p class="servicio__lema">Conocimiento que puedes aplicar</p>
+            <ul class="puntos">
+              <li>Títulos técnicos en español, elegidos uno por uno.</li>
+              <li>Cada libro trae ejemplos y código para reproducirlo.</li>
+              <li>Formato digital: se lee en computadora, tablet o teléfono.</li>
+              <li>Antes de comprar, te decimos si el título te sirve para lo que buscas.</li>
+            </ul>
+            <a class="boton boton--primario" href="#libros">Ver el catálogo</a>
+          </div>
+        </article>
+        <article class="servicio revelar">
+          <div class="servicio__franja servicio__franja--colab" aria-hidden="true"></div>
+          <div class="servicio__cuerpo">
+            <h3>Cuadernos Notebook de Colab</h3>
+            <p class="servicio__lema">Herramientas para experimentar y crear</p>
+            <ul class="puntos">
+              <li>Cuadernos armados para tu caso, no plantillas genéricas.</li>
+              <li>Tus datos, tus rutas y tus variables, ya conectados.</li>
+              <li>Corre en Google Colab: no hay que instalar nada.</li>
+              <li>Una ronda de ajustes incluida después de la entrega.</li>
+            </ul>
+            <a class="boton boton--primario" href="#colab">Conocer el servicio</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <div class="aviso revelar">
-    <p><strong>Sitio en armado.</strong> La compra de libros y el formulario de pedido todavía no están
-      conectados a ningún servicio de pago ni de correo.</p>
-    <p>Los bloques con borde punteado son contenido de relleno: textos, precios, portadas y datos de
-      contacto que hay que completar antes de publicar.</p>
-  </div>
-
-    <h2 class="titulo-seccion revelar">Los dos servicios</h2>
-
-    <section class="servicios" aria-label="Servicios">
-      <article class="tarjeta tarjeta--libros revelar">
-        <svg class="tarjeta__icono" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
-  <rect x="6.5" y="6.5" width="27" height="27" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
-  <path d="M20 6.5v27" fill="none" stroke="currentColor" stroke-width="2.2"/>
-  <path d="M11 14h5M11 20h5M24 14h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-</svg>
-        <h2>Libros Digitales</h2>
-        <p class="tarjeta__bajada">Conocimiento que puedes aplicar</p>
-        <p>Libros técnicos en español, con portada, sinopsis y precio en cada ficha. El catálogo se
-          organiza por título y cada libro tiene su espacio para la compra.</p>
-        <p class="nota">Formato de venta (digital, impreso o los dos):
-          <span class="marcador" data-placeholder="formato de venta pendiente">pendiente de definir</span>.</p>
-        <a class="boton boton--primario boton--bloque" href="libros.html">Ver el catálogo</a>
+  <section class="seccion seccion--clara" id="libros">
+    <div class="contenedor">
+      <p class="antetitulo">Libros digitales</p>
+      <h2>Fine-Tuning con Python</h2>
+      <p class="bajada">Por ahora hay un título. Preferimos tener uno bueno que un catálogo de relleno.</p>
+      <article class="ficha revelar">
+        <div class="ficha__portada">
+          <picture>
+            <source srcset="assets/img/portada-fine-tuning.webp" type="image/webp">
+            <img src="assets/img/portada-fine-tuning.jpg" alt="Portada del libro Fine-Tuning con Python, de Jhommis Carvajal" width="1092" height="1441">
+          </picture>
+        </div>
+        <div class="ficha__datos">
+          <span class="etiqueta">Libro digital</span>
+          <h3 class="ficha__titulo">Fine-Tuning con Python</h3>
+          <p class="ficha__autor">Jhommis Carvajal</p>
+          <p class="ficha__sinopsis">Entrena, personaliza y despliega modelos de IA open source: desde los datos hasta tu modelo especializado.</p>
+          <ul class="ficha__meta">
+            <li>472 páginas</li>
+            <li>Edición corregida</li>
+            <li>En español</li>
+          </ul>
+          <p class="ficha__nota">El precio y la forma de compra se consultan por WhatsApp. No hay pasarela de pago en el sitio.</p>
+          <button class="boton boton--primario" type="button" data-servicio="Libro: Fine-Tuning con Python">Consultar libro</button>
+        </div>
       </article>
+    </div>
+  </section>
 
-      <article class="tarjeta tarjeta--cuadernos revelar">
-        <svg class="tarjeta__icono" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
-  <rect x="5.5" y="7.5" width="29" height="25" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
-  <path d="M10 14.5l4.5 2.8-4.5 2.8z" fill="currentColor"/>
-  <path d="M18.5 17.3H30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M10 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-</svg>
-        <h2>Cuadernos Notebook de Colab</h2>
-        <p class="tarjeta__bajada">Herramientas para experimentar y crear</p>
-        <p>Cuadernos de Google Colab armados para tu caso: análisis de datos, entrenamiento o ajuste
-          de un modelo, informes. Se entrega el archivo del cuaderno documentado y listo para ejecutar.</p>
-        <p class="nota">Alcance y precio:
-          <span class="marcador" data-placeholder="alcance y precio pendientes">pendiente de definir</span>.</p>
-        <a class="boton boton--primario boton--bloque" href="cuadernos.html">Conocer el servicio</a>
-      </article>
-    </section>
+  <section class="seccion" id="colab">
+    <div class="contenedor dos-columnas">
+      <div class="revelar">
+        <p class="antetitulo">Cuadernos Notebook de Colab</p>
+        <h2>Herramientas para experimentar y crear</h2>
+        <p class="bajada">Un cuaderno de Google Colab junta el código, los datos y las explicaciones en un mismo documento. Lo armamos para tu caso y lo entregamos funcionando.</p>
+        <ul class="puntos">
+          <li>Analizar datos y sacar conclusiones que se entiendan.</li>
+          <li>Entrenar o ajustar un modelo con tus propios datos.</li>
+          <li>Generar informes que se actualizan solos.</li>
+          <li>Automatizar tareas que hoy haces a mano.</li>
+          <li>Dejarlo documentado para que puedas seguir sin nosotros.</li>
+        </ul>
+        <button class="boton boton--primario" type="button" data-servicio="Cuadernos Notebook de Colab">Diseñar mi cuaderno</button>
+      </div>
+      <div class="celda revelar" aria-hidden="true">
+        <div class="celda__barra"><span></span><span></span><span></span></div>
+        <pre class="celda__codigo"><code># tu caso, tus datos
+import pandas as pd
 
-    <section class="seccion revelar" aria-labelledby="como-funciona">
-      <h2 id="como-funciona">Cómo funciona</h2>
-      <ol class="pasos">
-        <li>Elegís: un libro del catálogo o un cuaderno a la medida.</li>
-        <li>Confirmás el detalle y el precio.</li>
-        <li>Recibís el libro o el cuaderno, según el caso.</li>
-      </ol>
-      <p class="nota">El detalle de cada paso (pago, entrega y tiempos) está
-        <span class="marcador" data-placeholder="detalle pendiente">pendiente de definir</span>.</p>
-    </section>
+datos = pd.read_csv("tus_datos.csv")
+modelo = entrenar(datos)
 
-  </div>
+modelo.evaluar()</code></pre>
+        <div class="celda__pie">Se ejecuta en Colab, sin instalar nada.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--oscura" id="tecnologias">
+    <div class="contenedor">
+      <p class="antetitulo antetitulo--claro">Con qué trabajamos</p>
+      <h2>Tecnologías</h2>
+      <p class="bajada bajada--clara">Herramientas abiertas, las mismas que vas a encontrar en los libros y en los cuadernos.</p>
+      <ul class="tecs">
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/python.png" alt="" width="150" height="134"></span>
+          <h3>Python</h3>
+          <p>El lenguaje con el que se arma todo.</p>
+        </li>
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/colab.png" alt="" width="106" height="98"></span>
+          <h3>Google Colab</h3>
+          <p>Donde corren los cuadernos, sin instalar nada.</p>
+        </li>
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/kaggle.png" alt="" width="159" height="65"></span>
+          <h3>Kaggle</h3>
+          <p>Datos y modelos públicos para probar ideas.</p>
+        </li>
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/huggingface.png" alt="" width="105" height="134"></span>
+          <h3>Hugging Face</h3>
+          <p>Modelos abiertos listos para ajustar.</p>
+        </li>
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/unsloth.png" alt="" width="104" height="128"></span>
+          <h3>Unsloth</h3>
+          <p>Ajuste fino más rápido y con menos memoria.</p>
+        </li>
+        <li class="tec revelar">
+          <span class="tec__chip"><img src="assets/img/tecnologias/ollama.png" alt="" width="100" height="134"></span>
+          <h3>Ollama</h3>
+          <p>Modelos corriendo en tu propia máquina.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="nosotros">
+    <div class="contenedor dos-columnas">
+      <div class="revelar">
+        <p class="antetitulo">Nosotros</p>
+        <h2>Sheetrainer · CCS Labs</h2>
+        <p>Somos un laboratorio chico. Hacemos dos cosas: libros que explican bien un tema y cuadernos que lo resuelven con tus datos.</p>
+        <p>No vendemos cursos de veinte horas ni promesas de resultados. Preferimos explicar una cosa hasta el final y entregarla funcionando.</p>
+        <p>Si escribes, te responde una persona. Si algo no te sirve, te lo decimos antes de que lo pagues.</p>
+      </div>
+      <div class="placa revelar">
+        <img class="placa__logo" src="assets/img/logo-150.png" alt="" width="120" height="120">
+        <p class="placa__lema">Tecnología con <em>propósito humano</em></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion--contacto" id="contacto">
+    <div class="contenedor contacto">
+      <div class="contacto__texto revelar">
+        <p class="antetitulo">Contacto</p>
+        <h2>Cuéntanos qué necesitas</h2>
+        <p>Elige el servicio, escribe tu idea y el mensaje se abre listo en WhatsApp. Te contestamos por ahí.</p>
+        <p class="nota">El formulario no manda nada a un servidor: arma el texto y abre WhatsApp con el mensaje escrito. No se guarda ningún dato en el sitio.</p>
+      </div>
+      <form class="formulario revelar" id="formulario" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+        </div>
+        <div class="campo">
+          <label for="servicio">Servicio</label>
+          <select id="servicio" name="servicio" required>
+            <option value="">Elige una opción</option>
+            <option>Libros digitales</option>
+            <option>Cuadernos Notebook de Colab</option>
+            <option>Libro: Fine-Tuning con Python</option>
+            <option>Otra cosa</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+        </div>
+        <button class="boton boton--primario boton--bloque" type="submit">Enviar por WhatsApp</button>
+        <p class="formulario__estado" id="estado" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
 </main>
 
 <footer class="pie">
-  <div class="pie__interior">
-    <div>
-      <p class="pie__frase">Tecnología con <em>propósito humano</em></p>
-      <p class="pie__marca">SHEETRAINER · CCS LABS</p>
-      <p>© <span id="anio">2026</span></p>
+  <div class="contenedor pie__interior">
+    <div class="pie__marca">
+      <img src="assets/img/logo-150.png" alt="" width="34" height="34">
+      <span><strong>SHEETRAINER</strong> · CCS LABS</span>
     </div>
-    <nav aria-label="Pie de página">
-      <a href="index.html">Inicio</a>
-      <a href="libros.html">Libros</a>
-      <a href="cuadernos.html">Cuadernos Notebook</a>
-      <a href="contacto.html">Contacto</a>
+    <nav class="pie__nav" aria-label="Enlaces del pie">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#libros">Libros digitales</a>
+      <a href="#colab">Cuadernos Colab</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
     </nav>
+    <p class="pie__lema">Tecnología con <em>propósito humano</em></p>
+    <p class="pie__legal">© 2026 Sheetrainer · CCS Labs</p>
   </div>
 </footer>
 
-<script src="assets/js/sitio.js"></script>
+<a class="flotante" id="flotante" href="#contacto" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.83 9.83 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2Zm5.76 14.02c-.24.68-1.4 1.3-1.94 1.34-.5.05-.96.23-3.24-.68-2.74-1.1-4.46-3.92-4.6-4.1-.13-.18-1.08-1.44-1.08-2.74 0-1.3.68-1.94.92-2.2.24-.27.53-.34.7-.34l.5.01c.16 0 .38-.06.59.45.24.57.8 1.97.87 2.11.07.14.12.3.02.48-.1.18-.15.3-.29.46l-.44.5c-.14.14-.29.3-.13.58.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.16-.2.7-.8.88-1.08.18-.28.36-.23.6-.14.25.09 1.55.73 1.82.86.27.14.45.2.51.32.07.11.07.66-.17 1.33Z"/>
+  </svg>
+</a>
+
+<script src="assets/js/sitio.js" defer></script>
 </body>
 </html>
