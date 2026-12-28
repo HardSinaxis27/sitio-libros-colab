@@ -3,85 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inicio · Libros y cuadernos de Colab</title>
-<meta name="description" content="Venta de libros técnicos y diseño de cuadernos de Google Colab a la medida.">
-<meta name="theme-color" content="#123252">
+<title>Inicio · Sheetrainer CCS Labs</title>
+<meta name="description" content="Libros digitales y cuadernos Notebook de Google Colab hechos a la medida.">
+<meta name="theme-color" content="#0B3085">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-
 <header class="encabezado">
   <div class="encabezado__interior">
-    <a class="marca" href="index.html" data-placeholder="nombre del sitio">Nombre del sitio</a>
+    <a class="marca" href="index.html">
+      <img class="marca__logo" src="assets/img/logo-150.png" alt="" width="38" height="27">
+      <span class="marca__texto">
+        <span class="marca__nombre">SHEETRAINER</span>
+        <span class="marca__sub">CCS LABS</span>
+      </span>
+    </a>
     <nav class="nav" aria-label="Principal">
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="libros.html">Libros</a>
-      <a href="cuadernos.html">Cuadernos de Colab</a>
+      <a href="cuadernos.html">Cuadernos Notebook</a>
       <a href="contacto.html">Contacto</a>
     </nav>
   </div>
 </header>
+<main id="contenido">
 
-<main id="contenido" class="contenedor">
-
-  <section class="hero">
-    <h1>Libros técnicos y cuadernos de Colab, hechos a la medida</h1>
-    <p>Este sitio reúne dos servicios: la venta de libros y el diseño de cuadernos de Google Colab
-      para proyectos concretos. Cada servicio tiene su página, con lo que se entrega y cómo se pide.</p>
-    <div class="acciones">
-      <a class="boton boton--primario" href="libros.html">Ver los libros</a>
-      <a class="boton boton--secundario" href="cuadernos.html">Pedir un cuaderno</a>
+  <section class="portada">
+    <div class="contenedor portada__interior">
+      <div class="portada__texto revelar">
+        <p class="portada__antetitulo">Libros Digitales · Cuadernos Notebook de Colab</p>
+        <h1>Aprende, experimenta y <span class="destaque">aplica</span></h1>
+        <p class="portada__bajada">Libros digitales para llevar el conocimiento a la práctica y cuadernos
+          Notebook de Colab armados para tu proyecto. Lo que aprendés, lo usás.</p>
+        <div class="acciones">
+          <a class="boton boton--primario" href="libros.html">Ver los libros</a>
+          <a class="boton boton--claro" href="cuadernos.html">Pedir un cuaderno</a>
+        </div>
+      </div>
+      <div class="portada__imagen" data-placeholder="imagen del hero (pendiente)">
+        <span>Espacio para una imagen del hero.<br>Pendiente: todavía no está elegida.</span>
+      </div>
     </div>
   </section>
 
-  <div class="aviso">
+  <div class="contenedor">
+
+  <div class="aviso revelar">
     <p><strong>Sitio en armado.</strong> La compra de libros y el formulario de pedido todavía no están
       conectados a ningún servicio de pago ni de correo.</p>
     <p>Los bloques con borde punteado son contenido de relleno: textos, precios, portadas y datos de
       contacto que hay que completar antes de publicar.</p>
   </div>
 
-  <h2 class="seccion-titulo" style="font-size:1.35rem;margin:0 0 16px">Los dos servicios</h2>
+    <h2 class="titulo-seccion revelar">Los dos servicios</h2>
 
-  <section class="servicios" aria-label="Servicios">
-    <article class="tarjeta">
-      <h2>Venta de libros</h2>
-      <p>Libros técnicos en español, con portada, sinopsis y precio en cada ficha.
-        El catálogo se organiza por título y cada libro tiene su espacio para la compra.</p>
-      <p class="nota">Formato de venta (digital, impreso o los dos): <span class="marcador" data-placeholder="formato de venta pendiente">pendiente de definir</span>.</p>
-      <a class="boton boton--primario boton--bloque" href="libros.html">Ver el catálogo</a>
-    </article>
+    <section class="servicios" aria-label="Servicios">
+      <article class="tarjeta tarjeta--libros revelar">
+        <svg class="tarjeta__icono" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+  <rect x="6.5" y="6.5" width="27" height="27" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M20 6.5v27" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M11 14h5M11 20h5M24 14h5M24 20h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+        <h2>Libros Digitales</h2>
+        <p class="tarjeta__bajada">Conocimiento que puedes aplicar</p>
+        <p>Libros técnicos en español, con portada, sinopsis y precio en cada ficha. El catálogo se
+          organiza por título y cada libro tiene su espacio para la compra.</p>
+        <p class="nota">Formato de venta (digital, impreso o los dos):
+          <span class="marcador" data-placeholder="formato de venta pendiente">pendiente de definir</span>.</p>
+        <a class="boton boton--primario boton--bloque" href="libros.html">Ver el catálogo</a>
+      </article>
 
-    <article class="tarjeta">
-      <h2>Cuadernos de Colab</h2>
-      <p>Cuadernos de Google Colab armados para tu caso: análisis de datos, entrenamiento o ajuste
-        de un modelo, informes. Se entrega el archivo del cuaderno documentado y listo para ejecutar.</p>
-      <p class="nota">Alcance y precio: <span class="marcador" data-placeholder="alcance y precio pendientes">pendiente de definir</span>.</p>
-      <a class="boton boton--primario boton--bloque" href="cuadernos.html">Conocer el servicio</a>
-    </article>
-  </section>
+      <article class="tarjeta tarjeta--cuadernos revelar">
+        <svg class="tarjeta__icono" viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
+  <rect x="5.5" y="7.5" width="29" height="25" rx="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M10 14.5l4.5 2.8-4.5 2.8z" fill="currentColor"/>
+  <path d="M18.5 17.3H30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M10 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+        <h2>Cuadernos Notebook de Colab</h2>
+        <p class="tarjeta__bajada">Herramientas para experimentar y crear</p>
+        <p>Cuadernos de Google Colab armados para tu caso: análisis de datos, entrenamiento o ajuste
+          de un modelo, informes. Se entrega el archivo del cuaderno documentado y listo para ejecutar.</p>
+        <p class="nota">Alcance y precio:
+          <span class="marcador" data-placeholder="alcance y precio pendientes">pendiente de definir</span>.</p>
+        <a class="boton boton--primario boton--bloque" href="cuadernos.html">Conocer el servicio</a>
+      </article>
+    </section>
 
-  <section class="seccion">
-    <h2>Cómo funciona</h2>
-    <ol class="pasos">
-      <li>Elegís: un libro del catálogo o un cuaderno a la medida.</li>
-      <li>Confirmás el detalle y el precio.</li>
-      <li>Recibís el libro o el cuaderno, según el caso.</li>
-    </ol>
-    <p class="nota">El detalle de cada paso (pago, entrega y tiempos) está
-      <span class="marcador" data-placeholder="detalle pendiente">pendiente de definir</span>.</p>
-  </section>
+    <section class="seccion revelar" aria-labelledby="como-funciona">
+      <h2 id="como-funciona">Cómo funciona</h2>
+      <ol class="pasos">
+        <li>Elegís: un libro del catálogo o un cuaderno a la medida.</li>
+        <li>Confirmás el detalle y el precio.</li>
+        <li>Recibís el libro o el cuaderno, según el caso.</li>
+      </ol>
+      <p class="nota">El detalle de cada paso (pago, entrega y tiempos) está
+        <span class="marcador" data-placeholder="detalle pendiente">pendiente de definir</span>.</p>
+    </section>
 
+  </div>
 </main>
 
 <footer class="pie">
   <div class="pie__interior">
-    <p>© <span id="anio">2026</span> · <span data-placeholder="nombre del sitio">Nombre del sitio</span></p>
+    <div>
+      <p class="pie__frase">Tecnología con <em>propósito humano</em></p>
+      <p class="pie__marca">SHEETRAINER · CCS LABS</p>
+      <p>© <span id="anio">2026</span></p>
+    </div>
     <nav aria-label="Pie de página">
       <a href="index.html">Inicio</a>
       <a href="libros.html">Libros</a>
-      <a href="cuadernos.html">Cuadernos de Colab</a>
+      <a href="cuadernos.html">Cuadernos Notebook</a>
       <a href="contacto.html">Contacto</a>
     </nav>
   </div>

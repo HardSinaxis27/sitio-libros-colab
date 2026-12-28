@@ -3,41 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Libros · Libros y cuadernos de Colab</title>
-<meta name="description" content="Catálogo de libros. Portada, sinopsis y precio de cada título.">
-<meta name="theme-color" content="#123252">
+<title>Libros Digitales · Sheetrainer CCS Labs</title>
+<meta name="description" content="Catálogo de libros digitales. Portada, sinopsis y precio de cada título.">
+<meta name="theme-color" content="#0B3085">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-
 <header class="encabezado">
   <div class="encabezado__interior">
-    <a class="marca" href="index.html" data-placeholder="nombre del sitio">Nombre del sitio</a>
+    <a class="marca" href="index.html">
+      <img class="marca__logo" src="assets/img/logo-150.png" alt="" width="38" height="27">
+      <span class="marca__texto">
+        <span class="marca__nombre">SHEETRAINER</span>
+        <span class="marca__sub">CCS LABS</span>
+      </span>
+    </a>
     <nav class="nav" aria-label="Principal">
       <a href="index.html">Inicio</a>
       <a href="libros.html" aria-current="page">Libros</a>
-      <a href="cuadernos.html">Cuadernos de Colab</a>
+      <a href="cuadernos.html">Cuadernos Notebook</a>
       <a href="contacto.html">Contacto</a>
     </nav>
   </div>
 </header>
-
 <main id="contenido" class="contenedor">
-  <div class="pagina">
-    <h1>Libros</h1>
+  <div class="pagina revelar">
+    <h1>Libros Digitales</h1>
+    <p class="bajada">Conocimiento que puedes aplicar</p>
     <p>Catálogo de títulos disponibles. Cada ficha trae portada, sinopsis corta, precio y el botón de
       compra. Hoy el botón es un marcador de posición: todavía no hay pasarela de pago conectada.</p>
   </div>
 
-  <div class="aviso">
+  <div class="aviso revelar">
     <p><strong>Compra no habilitada.</strong> Los botones «Comprar» están desactivados a propósito.
       Cuando se defina la forma de cobro, cada botón apunta a su destino y se quita este aviso.</p>
   </div>
 
   <ul class="libros">
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-1.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -50,8 +55,7 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-2.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -64,8 +68,7 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-3.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -78,8 +81,7 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-4.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -92,8 +94,7 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-5.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -106,8 +107,7 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
-    <li class="libro">
+    <li class="libro revelar">
       <div class="libro__portada">
         <img src="assets/img/portada-muestra-6.svg" alt="Portada de muestra, imagen de relleno" width="600" height="900" data-placeholder="portada pendiente">
       </div>
@@ -120,18 +120,21 @@
         <p class="nota">Compra no habilitada todavía.</p>
       </div>
     </li>
-
   </ul>
 
 </main>
 
 <footer class="pie">
   <div class="pie__interior">
-    <p>© <span id="anio">2026</span> · <span data-placeholder="nombre del sitio">Nombre del sitio</span></p>
+    <div>
+      <p class="pie__frase">Tecnología con <em>propósito humano</em></p>
+      <p class="pie__marca">SHEETRAINER · CCS LABS</p>
+      <p>© <span id="anio">2026</span></p>
+    </div>
     <nav aria-label="Pie de página">
       <a href="index.html">Inicio</a>
       <a href="libros.html">Libros</a>
-      <a href="cuadernos.html">Cuadernos de Colab</a>
+      <a href="cuadernos.html">Cuadernos Notebook</a>
       <a href="contacto.html">Contacto</a>
     </nav>
   </div>

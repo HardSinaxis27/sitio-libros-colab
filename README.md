@@ -1,8 +1,21 @@
-# Sitio de Oreo: libros y cuadernos de Colab
+# Sheetrainer · CCS Labs — sitio de dos servicios
 
-Sitio estático de dos servicios: venta de libros y diseño de cuadernos de Google Colab.
-HTML, CSS y JavaScript planos. Sin frameworks, sin build, sin dependencias, sin fuentes externas
-ni CDN. Se puede publicar tal cual en GitHub Pages.
+Sitio estático de dos servicios: **Libros Digitales** (conocimiento que puedes aplicar) y
+**Cuadernos Notebook de Colab** (herramientas para experimentar y crear). HTML, CSS y JavaScript
+planos. Sin frameworks, sin build, sin dependencias, sin fuentes externas ni CDN. Se publica tal
+cual en GitHub Pages o Netlify.
+
+## Identidad
+
+- Paleta medida de las placas de marca: azul profundo `#0B3085`, azul medio `#1E65C9`, cian
+  `#2BC6EF`, amarillo `#F0C60F`, naranja `#DC7C22`, fondo `#F4F7FC`, texto `#0A1A3C`.
+- Cuerpo claro; cabecera, portada y pie en azul profundo. El cian y el naranja quedan en acentos
+  finos (bordes, subrayados, marcadores). El amarillo va en los botones principales y en el precio.
+- Texto sobre amarillo siempre en azul profundo (nunca blanco). Todas las combinaciones usadas
+  pasan AA: se verificaron una por una.
+- Logo: recorte del triángulo de la placa de marca, con fondo transparente (`assets/img/logo-150.png`,
+  `assets/img/favicon.png`). La frase del pie es "Tecnología con propósito humano".
+- Nombres de los servicios, tal como los fijó Oreo: "Libros Digitales" y "Cuadernos Notebook de Colab".
 
 ## Archivos
 
@@ -16,9 +29,10 @@ assets/js/sitio.js      Año del pie y bloqueo del formulario mientras no esté 
 assets/img/*.svg        Portadas y capturas de relleno
 ```
 
-## Cómo publicarlo en Netlify
+## Dónde está publicado
 
-El destino elegido es Netlify, sin build.
+GitHub Pages: https://hardsinaxis27.github.io/sitio-libros-colab/ (repo `HardSinaxis27/sitio-libros-colab`,
+rama `main`, raíz). La migración a Netlify queda para después, y no necesita build.
 
 - **Arrastrar y soltar**: en app.netlify.com, "Add new site" → "Deploy manually" y se arrastra esta
   carpeta completa. `index.html` queda en la raíz del sitio.
@@ -55,3 +69,8 @@ Todo lo marcado con borde punteado en el sitio (`data-placeholder`) es relleno:
 - Accesibilidad: salto al contenido, foco visible, `aria-current` en la navegación, etiquetas en
   todos los campos, `alt` en todas las imágenes, contraste alto y un aviso de estado con `tabindex="-1"`
   para que el lector de pantalla lo anuncie.
+- Movimiento: los bloques aparecen con `IntersectionObserver` en 200 ms. Si el sistema pide menos
+  movimiento (`prefers-reduced-motion`), aparecen de una y las tarjetas no se levantan.
+- Los iconos de las tarjetas son SVG en línea: no hay peticiones extra ni imágenes que descargar.
+- Peso total de la página: CSS 12 KB, JS 2 KB, logo 28 KB, portadas de muestra SVG de 1 KB cada una.
+  No hay ninguna imagen por encima de 30 KB.
