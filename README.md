@@ -25,8 +25,9 @@ Los anclajes quedan 90 px abajo del borde (`scroll-padding-top`) para que la bar
 ## La batalla de la portada
 
 Dos canvas dibujan la batalla; los disparos perforan los logos y desintegran el título.
-"Repetir batalla" reinicia todo en el lugar, sin recargar ni mover el scroll. Al terminar, la
-página vuelve a quedar entera: se borran los agujeros y los logos y el título se ven completos.
+"Repetir batalla" reinicia todo en el lugar, sin recargar ni mover el scroll. Al terminar, los
+logos se quedan en pantalla con los agujeros, la quemadura y las grietas a la vista: el impacto
+queda marcado. Al reiniciar se limpian esas marcas y empieza una batalla nueva.
 Con `prefers-reduced-motion: reduce` no hay batalla, ni cortina, ni estelas, ni halo.
 
 ## Logos
