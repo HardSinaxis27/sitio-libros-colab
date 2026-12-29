@@ -1,0 +1,25 @@
+{
+ "url": "http://127.0.0.1:8161/index.html",
+ "ms_hasta_seccion": 682,
+ "recursos": [
+  {
+   "n": "css2?family=Unbounded:wght@500;800&family=",
+   "kb": 1,
+   "t": "link"
+  }
+ ],
+ "peso_kb": 1,
+ "peticiones": 1,
+ "ms_menu": -1,
+ "longtask_menu": 0,
+ "ms_ejemplo": -1,
+ "ms_run": 5318,
+ "metricas": {
+  "lcp": 3692,
+  "cls": 0.11807157199382265,
+  "fcp": 636,
+  "long": 68
+ },
+ "errores": [],
+ "ms_total": 19376
+}
