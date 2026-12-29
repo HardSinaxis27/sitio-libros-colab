@@ -309,6 +309,7 @@ footer h2 .l{animation-name:waveInk}
               <a class="btn" href="https://wa.me/584241303136?text=Hola,%20quiero%20el%20libro%20Fine-Tuning%20con%20Python">Escribir por WhatsApp</a>
             </div>
           </figure>
+          <div class="bv-shield" id="bvshield" role="status" aria-live="polite"><div><b>Muestra protegida</b><span>Vuelve a esta pestaña para seguir hojeando el libro.</span></div></div>
         </div>
         <div class="bv-bar">
           <button type="button" class="bv-nav" data-go="-1" aria-label="Página anterior">&#8249;</button>
@@ -362,6 +363,17 @@ footer h2 .l{animation-name:waveInk}
 @media (prefers-reduced-motion:reduce){
   .bv-leaf,.bv-leaf.out-next,.bv-leaf.in-next{animation:none!important;transition:none!important}
 }
+.bv-shield{position:absolute;inset:0;z-index:9;display:none;place-items:center;text-align:center;padding:24px;border-radius:10px 14px 14px 10px;background:linear-gradient(160deg,#061b49,#030d27 70%);box-shadow:0 0 0 1px #00c9f255,0 18px 44px #001c4566}
+.bv-shield.is-on{display:grid}
+.bv-shield b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;color:#00c9f2;margin-bottom:8px}
+.bv-shield span{display:block;font-size:13px;line-height:1.45;color:#c9dcf2;max-width:15em}
+</style>
+
+<style id="disuasivos-css">
+html{-webkit-touch-callout:none}
+body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+img{-webkit-user-drag:none;user-drag:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
 </style>
 <script>
 (() => {
@@ -437,6 +449,34 @@ footer h2 .l{animation-name:waveInk}
     io.observe(bv);
   } else lazy();
   paint();
+})();
+</script>
+
+<script>
+(() => {
+  // Disuasivos de copia: menú contextual, selección y arrastre de imágenes
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  const enCampo = t => t instanceof Element && !!t.closest('input,textarea,select');
+  document.addEventListener('selectstart', e => { if (!enCampo(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { const t = e.target; if (t instanceof Element && t.closest('img,picture,figure')) e.preventDefault(); });
+  // Portapapeles vacío al pulsar Impr Pant (escritorio)
+  const vaciar = () => { try { navigator.clipboard && navigator.clipboard.writeText('').catch(() => {}); } catch (_) {} };
+  // Solo el visor: capa opaca al perder el foco o cambiar de pestaña
+  const bv = document.getElementById('bv'), escudo = document.getElementById('bvshield');
+  let tapa = 0;
+  const tapar = () => { if (!escudo) return; clearTimeout(tapa); escudo.classList.add('is-on'); };
+  const destapar = () => { if (!escudo) return; clearTimeout(tapa); escudo.classList.remove('is-on'); };
+  if (escudo) escudo.addEventListener('click', e => e.stopPropagation());
+  addEventListener('blur', tapar);
+  addEventListener('focus', destapar);
+  document.addEventListener('visibilitychange', () => { document.hidden ? tapar() : destapar(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'PrintScreen' || e.code === 'PrintScreen') {
+      e.preventDefault(); vaciar(); tapar();
+      tapa = setTimeout(destapar, 1400);
+    }
+  });
+  addEventListener('keyup', e => { if (e.key === 'PrintScreen' || e.code === 'PrintScreen') vaciar(); });
 })();
 </script>
 
