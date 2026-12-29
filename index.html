@@ -705,9 +705,11 @@ header.hud.small{width:min(1040px,94%);padding:5px 10px}
 // Una tarjeta por vez: la activa al centro, las vecinas apagadas y los puntos marcando en cuál vas
 (() => {
   const sec = document.querySelector('.tech');
-  if (!sec || !CSS.supports('animation-timeline: view()')) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!sec) return;
   const pin = sec.querySelector('.pin'), track = sec.querySelector('.track');
+  // sin animaciones de scroll o con movimiento reducido la sección es una grilla: no se toca
+  if (!track || getComputedStyle(track).flexWrap !== 'nowrap') return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const tiles = [...track.querySelectorAll('.tile')], dots = [...sec.querySelectorAll('.dots i')];
   if (tiles.length < 2) return;
   let act = -1, ultimoX = null, enCola = false;
