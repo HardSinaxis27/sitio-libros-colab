@@ -192,7 +192,7 @@ footer h2 .l{animation-name:waveInk}
 </section>
 
 <style id="holo-css">
-.holo{position:relative;overflow:clip;padding:110px 6% 90px;background:radial-gradient(circle at 25% 55%,#0755b977,transparent 45%),radial-gradient(circle at 85% 30%,#8b5cf655,transparent 40%),#04102c;text-align:center}
+.holo{position:relative;overflow:clip;padding:168px 6% 90px;scroll-margin-top:96px;background:radial-gradient(circle at 25% 55%,#0755b977,transparent 45%),radial-gradient(circle at 85% 30%,#8b5cf655,transparent 40%),#04102c;text-align:center}
 .holo .sky{position:absolute;inset:0;pointer-events:none}
 .sky i{position:absolute;bottom:-60px;font:700 15px monospace;color:#7df5ff;opacity:0;animation:rise var(--t) var(--d) linear infinite}
 .sky i.sheet{width:26px;height:34px;border-radius:3px;background:repeating-linear-gradient(#fff 0 5px,#8fb4d6 5px 6px)}
@@ -213,7 +213,7 @@ footer h2 .l{animation-name:waveInk}
 .lid .inside{transform:rotateY(180deg);background:#dbeafe;display:grid;place-items:center;font-size:64px}
 .b3.open .lid{transform:translateZ(23px) rotateY(-158deg)}
 .b3.open{translate:24% 0;--ry:-6deg}
-.floor{position:absolute;left:50%;bottom:70px;width:340px;max-width:90%;height:90px;translate:-50% 0}
+.floor{position:absolute;z-index:0;left:50%;bottom:70px;width:340px;max-width:90%;height:90px;translate:-50% 0}
 .floor i{position:absolute;inset:0;border:2px solid #00c9f2;border-radius:50%;animation:wavefloor 2.4s ease-out infinite}
 .floor i:nth-child(2){animation-delay:.8s}
 .floor i:nth-child(3){animation-delay:1.6s}
@@ -312,7 +312,7 @@ footer h2 .l{animation-name:waveInk}
         </div>
         <div class="bv-bar">
           <button type="button" class="bv-nav" data-go="-1" aria-label="Página anterior">&#8249;</button>
-          <span class="bv-count" aria-live="polite">Portada</span>
+          <span class="bv-count" aria-live="polite">Página 1 de 4</span>
           <button type="button" class="bv-nav" data-go="1" aria-label="Página siguiente">&#8250;</button>
         </div>
         <p class="bv-tip">Toca la portada o desliza para hojear</p>
@@ -351,11 +351,11 @@ footer h2 .l{animation-name:waveInk}
 .bv-cta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;z-index:2}
 .bv-cta b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;line-height:1.3;color:var(--navy);max-width:11em}
 .bv-cta .btn{font-size:14px;padding:12px 20px}
-.bv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:relative;z-index:3}
+.bv-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:relative;z-index:4}
 .bv-nav{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 20px/1 Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .bv-nav:hover{background:var(--blue);color:#fff}
 .bv-nav[disabled]{opacity:.35;cursor:default}
-.bv-count{font:700 13px Manrope,sans-serif;color:var(--navy);opacity:.75}
+.bv-count{order:3;flex:1 0 100%;text-align:center;margin-top:2px;font:700 13px Manrope,sans-serif;color:#eaf4ff;background:#061b49;border:1px solid #00c9f266;border-radius:20px;padding:5px 12px;justify-self:center}
 .bv-tip{margin-top:10px;font-size:13px;color:#3a4a63;text-align:center;transition:opacity .3s}
 .bv[data-face="0"] .bv-tip{opacity:1}
 .bv[data-face]:not([data-face="0"]) .bv-tip{opacity:0;height:0;margin:0;overflow:hidden}
@@ -370,7 +370,7 @@ footer h2 .l{animation-name:waveInk}
   const leaves = [...bv.querySelectorAll('.bv-leaf')];
   const count = bv.querySelector('.bv-count');
   const navs = [...bv.querySelectorAll('.bv-nav')];
-  const labels = ['Portada', 'Página 1 de 3', 'Página 2 de 3', 'Página 3 de 3', 'Fin de la muestra'];
+  const labels = ['Página 1 de 4', 'Página 2 de 4', 'Página 3 de 4', 'Página 4 de 4', 'Fin de la muestra'];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, busy = false;
   const load = n => {
