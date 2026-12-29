@@ -430,7 +430,7 @@ footer h2 .l{animation-name:waveInk}
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
   });
   const op = document.getElementById('opener');
-  if (op) op.addEventListener('click', () => { go(1); op.hidden = true; });
+  if (op) op.addEventListener('click', () => { leaves.forEach((_, n) => load(n)); op.hidden = true; });
   const lazy = () => leaves.forEach((_, n) => load(n));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { lazy(); ob.disconnect(); } }, { rootMargin: '300px' });
