@@ -1,0 +1,28 @@
+{
+ "width": 1280,
+ "runs": [
+  {
+   "lcp": 1476,
+   "fcp": 912,
+   "cls": 0.0813,
+   "kb": 169.4,
+   "lcpEl": "IMG.brand-logo emblema-160.webp"
+  },
+  {
+   "lcp": 948,
+   "fcp": 656,
+   "cls": 0.0912,
+   "kb": 166.2,
+   "lcpEl": "IMG.brand-logo emblema-160.webp"
+  },
+  {
+   "lcp": 876,
+   "fcp": 732,
+   "cls": 0.0913,
+   "kb": 166.5,
+   "lcpEl": "IMG.brand-logo emblema-160.webp"
+  }
+ ],
+ "lcp_mediana": 948,
+ "fcp_mediana": 732
+}

@@ -191,17 +191,267 @@ footer h2 .l{animation-name:waveInk}
   <a class="btn" href="#libros">Descubrir</a>
 </section>
 
-<section class="book" id="libros">
-  <div class="cover"><picture><source type="image/avif" srcset="assets/img/portada-420.avif 420w, assets/img/portada-640.avif 640w, assets/img/portada-900.avif 900w" sizes="min(340px,80vw)"><source type="image/webp" srcset="assets/img/portada-420.webp 420w, assets/img/portada-640.webp 640w, assets/img/portada-900.webp 900w" sizes="min(340px,80vw)"><img src="assets/img/portada-fine-tuning.jpg" alt="Portada del libro Fine-Tuning con Python" width="1092" height="1441" decoding="async"></picture></div>
-  <div class="txt">
-    <h2>Fine-Tuning con Python</h2>
-    <p>Libro digital en PDF de Jhommis Carvajal.</p>
-    <div class="tags"><b>Datos</b><b>LoRA y QLoRA</b><b>Modelos abiertos</b><b>Evaluación</b><b>FastAPI</b><b>Proyectos</b></div>
-    <a class="btn" href="https://wa.me/584241303136?text=Hola,%20quiero%20informacion%20sobre%20Fine-Tuning%20con%20Python">Solicitar el libro</a>
+<style id="holo-css">
+.holo{position:relative;overflow:clip;padding:110px 6% 90px;background:radial-gradient(circle at 25% 55%,#0755b977,transparent 45%),radial-gradient(circle at 85% 30%,#8b5cf655,transparent 40%),#04102c;text-align:center}
+.holo .sky{position:absolute;inset:0;pointer-events:none}
+.sky i{position:absolute;bottom:-60px;font:700 15px monospace;color:#7df5ff;opacity:0;animation:rise var(--t) var(--d) linear infinite}
+.sky i.sheet{width:26px;height:34px;border-radius:3px;background:repeating-linear-gradient(#fff 0 5px,#8fb4d6 5px 6px)}
+.holo-title{position:relative;background:linear-gradient(90deg,#fff,#00c9f2,#b69cff,#ffd23f,#fff) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:stream 5s linear infinite}
+.holo .by{position:relative;color:#bcd6f5;margin:12px 0 30px}
+.holo-grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:60px}
+.stage3d{position:relative;width:min(520px,100%);height:560px;perspective:1300px}
+.hover3d{position:absolute;left:0;right:0;top:50px;animation:levitate 3s ease-in-out infinite alternate;transform-style:preserve-3d}
+.b3{position:relative;width:min(260px,58vw);aspect-ratio:26/37;margin:auto;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-24deg));transition:transform .4s,translate .9s}
+.b3>div{position:absolute;inset:0;border-radius:3px 12px 12px 3px}
+.b3 .back{background:#061b49;transform:translateZ(-22px)}
+.b3 .spine{right:auto;width:44px;left:-22px;background:linear-gradient(90deg,#0755b9,#061b49);transform:rotateY(-90deg);writing-mode:vertical-rl;font:700 13px Unbounded,sans-serif;display:grid;place-items:center}
+.b3 .edge{left:auto;right:-20px;width:40px;top:4px;bottom:4px;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#fff 0 2px,#b9c9dd 2px 3px)}
+.b3 .page{transform:translateZ(19px);background:#f7fbff;color:#061b49;padding:22px 16px;text-align:left;font-size:13px}
+.b3 .lid{transform-origin:left;transform:translateZ(23px);transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.6,0,.2,1.2)}
+.lid>div{position:absolute;inset:0;border-radius:3px 12px 12px 3px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.lid .front{background:linear-gradient(150deg,#0755b9,#061b49 60%,#3b1d7a);display:grid;place-items:center;font:800 24px Unbounded,sans-serif}
+.lid .inside{transform:rotateY(180deg);background:#dbeafe;display:grid;place-items:center;font-size:64px}
+.b3.open .lid{transform:translateZ(23px) rotateY(-158deg)}
+.b3.open{translate:24% 0;--ry:-6deg}
+.floor{position:absolute;left:50%;bottom:70px;width:340px;max-width:90%;height:90px;translate:-50% 0}
+.floor i{position:absolute;inset:0;border:2px solid #00c9f2;border-radius:50%;animation:wavefloor 2.4s ease-out infinite}
+.floor i:nth-child(2){animation-delay:.8s}
+.floor i:nth-child(3){animation-delay:1.6s}
+.beam{position:absolute;left:50%;bottom:110px;width:300px;max-width:80%;height:400px;translate:-50% 0;background:linear-gradient(transparent,#00c9f244);clip-path:polygon(0 0,100% 0,68% 100%,32% 100%);animation:beam 1.8s ease-in-out infinite alternate}
+.opener{position:absolute;bottom:0;left:50%;translate:-50% 0;white-space:nowrap;font:700 14px Manrope,sans-serif;color:#fff;background:#00c9f21f;border:1px solid #00c9f2;border-radius:30px;padding:11px 20px;cursor:pointer}
+.order{width:min(480px,100%);padding:30px 24px;border:2px solid transparent;border-radius:30px;background:linear-gradient(#071a45,#071a45) padding-box,conic-gradient(from var(--spin),#00c9f2,#8b5cf6,#ffd23f,#00c9f2) border-box;animation:spinb 4s linear infinite;box-shadow:0 0 50px #00c9f244}
+.order h3{font-size:24px;margin-bottom:20px}
+.order ol{list-style:none;text-align:left;display:grid;gap:12px}
+.order li{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:#ffffff10;animation:step 4.5s calc(var(--n)*1.5s) infinite}
+.order li b{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:22px}
+.bubble{margin:18px 0 0 auto;width:fit-content;max-width:100%;background:#d9fdd3;color:#0b2b14;text-align:left;padding:10px 14px;border-radius:16px 16px 4px 16px;font-size:14px;animation:send 4.5s ease-in-out infinite}
+.bubble span{display:inline;background:linear-gradient(90deg,#0b2b14 50%,#0b2b1430 50%) 100%/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:typein 4.5s linear infinite}
+.point{font-size:40px;margin:10px 0 4px;animation:tap .6s ease-in-out infinite alternate}
+.cta-ring{position:relative;border-radius:50px;animation:rings 1.4s infinite}
+.cta-ring a{display:block;position:relative;overflow:hidden;padding:18px 20px;border-radius:50px;font-weight:800;color:#04210f;background:linear-gradient(90deg,#25d366,#7dffb0,#00c9f2,#25d366) 0/300%;animation:stream 3s linear infinite,beat 1.4s ease-in-out infinite}
+@media(max-width:600px){.holo{padding:90px 5% 70px}.stage3d{height:500px}.b3.open{translate:30% 0}}
+@media(prefers-reduced-motion:reduce){.holo *,.holo *::after{animation:none!important;transition:none!important}}
+/* ===== Libro más real y más animado ===== */
+.arrive,.sway{transform-style:preserve-3d}
+.holo.seen .arrive{animation:arrive 1.8s cubic-bezier(.2,.9,.3,1.15) both}
+.sway{animation:sway 4s ease-in-out infinite alternate}
+.stage3d:hover .sway{animation-play-state:paused}
+.b3 .back,.b3 .lid .front{box-shadow:inset 0 0 0 1px #7df5ff66}
+.b3 .page{inset:6px 6px 6px 0;background:linear-gradient(90deg,#c3cfdd,#fff 12%,#f4f1e8);animation:paperglow 1.6s ease-in-out infinite alternate}
+.b3 .edge{right:-14px;top:6px;bottom:6px}
+.b3 .top,.b3 .bottom{left:0;right:6px;height:40px;background:repeating-linear-gradient(#fffaf0 0 2px,#c9bfa8 2px 3px)}
+.b3 .top{top:-14px;bottom:auto;transform:rotateX(90deg)}
+.b3 .bottom{top:auto;bottom:-14px;transform:rotateX(90deg)}
+.b3 .ribbon{inset:auto;left:62%;bottom:-48px;width:15px;height:60px;border-radius:0;background:linear-gradient(90deg,#c98a00,#ffd23f,#c98a00);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);transform:translateZ(6px);transform-origin:top;animation:ribbon 1.8s ease-in-out infinite alternate}
+.lid .front::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0008,#fff5 9px,#0004 15px,#0000 26px)}
+.b3 .leaf{inset:8px 9px 8px 0;transform-origin:left;transform-style:preserve-3d;transform:translateZ(calc(22px - var(--i)*.7px));pointer-events:none}
+.b3.open .leaf{animation:flip 4.2s calc(.9s + var(--i)*1.1s) cubic-bezier(.55,.05,.35,1) infinite}
+.b3.open .face::after{animation:shade 4.2s calc(.9s + var(--i)*1.1s) infinite}
+.holo .stage3d.lit .magic i{animation:magic 2.4s var(--d) ease-out infinite}
+@keyframes fly{from{top:10vh;rotate:135deg}to{top:88vh;rotate:135deg}}
+@keyframes stream{to{background-position:300% 0}}
+@keyframes levitate{to{translate:0 -22px}}
+@keyframes wavefloor{from{scale:.3;opacity:1}to{scale:1.25;opacity:0}}
+@keyframes beam{to{opacity:.35}}
+@keyframes spinb{to{--spin:360deg}}
+@keyframes step{0%,30%{background:#00c9f255;scale:1.05}40%,100%{background:#ffffff10;scale:1}}
+@keyframes send{0%{opacity:0;translate:40px 0;scale:.7}12%,92%{opacity:1;translate:0 0;scale:1}100%{opacity:0;translate:0 -20px}}
+@keyframes typein{0%,10%{background-position:100%}60%,100%{background-position:0}}
+@keyframes tap{to{translate:0 14px;scale:.85}}
+@keyframes rings{0%{box-shadow:0 0 0 0 #25d366bb,0 0 0 0 #25d36666}100%{box-shadow:0 0 0 14px #25d36600,0 0 0 30px #25d36600}}
+@keyframes beat{50%{scale:1.04}}
+@keyframes arrive{from{translate:0 -260px;scale:.2;transform:rotateY(-900deg) rotateZ(25deg)}}
+@keyframes sway{from{transform:rotateY(-14deg) rotateZ(-2deg)}to{transform:rotateY(16deg) rotateZ(2deg)}}
+@keyframes paperglow{from{box-shadow:0 0 8px #ffd23f33}to{box-shadow:0 0 38px #ffd23fcc}}
+@keyframes ribbon{from{rotate:-10deg}to{rotate:12deg}}
+@keyframes pulseico{to{scale:1.2;rotate:8deg}}
+@keyframes write{to{background-position:0}}
+@keyframes shade{18%{opacity:1}36%,100%{opacity:0}}
+@keyframes shadow{to{scale:.7;opacity:.5}}
+@keyframes magic{0%{opacity:0;translate:0 0;scale:.3}20%{opacity:1}100%{opacity:0;translate:var(--x) var(--y);scale:1.4;rotate:260deg}}
+/* --- encaje del visor dentro del escenario 3D --- */
+.stage3d{height:610px}
+.hover3d{top:8px;display:flex;justify-content:center}
+.bv{margin:0 auto}
+.opener{bottom:2px;display:inline-flex;align-items:center;gap:8px}
+.opener svg{width:16px;height:16px}
+.opener[hidden]{display:none}
+.order li b svg{width:22px;height:22px;color:var(--navy)}
+.point svg{width:34px;height:34px;color:#7df5ff}
+.bubble svg{width:16px;height:16px;vertical-align:-3px;color:#0b2b14}
+@media(max-width:600px){.stage3d{height:545px}}
+</style>
+
+<section class="holo" id="libros">
+  <div class="sky" aria-hidden="true"></div>
+  <h2 class="holo-title">Fine-Tuning con Python</h2>
+  <p class="by">Libro digital en PDF de Jhommis Carvajal</p>
+  <div class="holo-grid">
+    <div class="stage3d">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="floor" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hover3d">
+      <div class="bv" id="bv" tabindex="0" role="region" aria-roledescription="libro" aria-label="Hojear el libro Fine-Tuning con Python" data-face="0">
+        <div class="bv-stage">
+          <figure class="bv-leaf is-on" data-i="0">
+            <picture>
+              <source type="image/avif" srcset="assets/img/libro/portada-900.avif">
+              <img src="assets/img/libro/portada-640.webp" alt="Portada del libro Fine-Tuning con Python" width="900" height="1359" decoding="async">
+            </picture>
+          </figure>
+          <figure class="bv-leaf" data-i="1" data-avif="assets/img/libro/pagina-29.avif" data-webp="assets/img/libro/pagina-29.webp" data-alt="Página 29 del libro: Cómo usar este libro"></figure>
+          <figure class="bv-leaf" data-i="2" data-avif="assets/img/libro/pagina-30.avif" data-webp="assets/img/libro/pagina-30.webp" data-alt="Página 30 del libro"></figure>
+          <figure class="bv-leaf" data-i="3" data-avif="assets/img/libro/pagina-31.avif" data-webp="assets/img/libro/pagina-31.webp" data-alt="Página 31 del libro"></figure>
+          <figure class="bv-leaf bv-end" data-i="4" data-bg="assets/img/libro/pagina-31.webp" aria-label="Fin de la muestra">
+            <div class="bv-fog" aria-hidden="true"></div>
+            <div class="bv-cta">
+              <b>Contáctate con el proveedor</b>
+              <a class="btn" href="https://wa.me/584241303136?text=Hola,%20quiero%20el%20libro%20Fine-Tuning%20con%20Python">Escribir por WhatsApp</a>
+            </div>
+          </figure>
+        </div>
+        <div class="bv-bar">
+          <button type="button" class="bv-nav" data-go="-1" aria-label="Página anterior">&#8249;</button>
+          <span class="bv-count" aria-live="polite">Portada</span>
+          <button type="button" class="bv-nav" data-go="1" aria-label="Página siguiente">&#8250;</button>
+        </div>
+        <p class="bv-tip">Toca la portada o desliza para hojear</p>
+      </div>
+      </div>
+      <button type="button" class="opener" id="opener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Abrir el libro</button>
+    </div>
+    <div class="order">
+      <h3>Pídelo en 3 pasos</h3>
+      <ol>
+        <li style="--n:0"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></svg></b>Presiona el botón de abajo.</li>
+        <li style="--n:1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/></svg></b>Se abre WhatsApp con tu mensaje ya escrito.</li>
+        <li style="--n:2"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></b>Envíalo y recibe la información para tener tu libro.</li>
+      </ol>
+      <div class="bubble"><span>Hola, quiero información sobre Fine-Tuning con Python</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12.5 7 17.5 17.5 6"/><path d="M9.5 15.5 12 18 22 6"/></svg></div>
+      <div class="point" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v14m0 0-6-6m6 6 6-6"/></svg></div>
+      <div class="cta-ring"><a href="https://wa.me/584241303136?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20Fine-Tuning%20con%20Python">Solicitar el libro por WhatsApp</a></div>
+    </div>
   </div>
 </section>
 
 <div class="band" aria-hidden="true"><div>Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ Python ✦ Google Colab ✦ Kaggle ✦ Hugging Face ✦ Unsloth ✦ Ollama ✦ </div></div>
+
+<style id="bv-css">
+.bv{width:min(340px,80vw);outline:none}
+.bv-stage{position:relative;aspect-ratio:900/1389;perspective:1700px;transform-style:preserve-3d;touch-action:pan-y}
+.bv-leaf{position:absolute;inset:0;margin:0;border-radius:8px 14px 14px 8px;overflow:hidden;background:#fff;box-shadow:-18px 22px 50px #001c4555;opacity:0;pointer-events:none;transform-origin:left center;z-index:1;will-change:transform,opacity}
+.bv-leaf.is-on{opacity:1;pointer-events:auto;z-index:2}
+.bv-leaf img{width:100%;height:100%;object-fit:cover;display:block}
+.bv-leaf.out-next{animation:bvNext .52s cubic-bezier(.35,.85,.25,1) both}
+.bv-leaf.in-next{animation:bvIn .52s cubic-bezier(.35,.85,.25,1) both}
+@keyframes bvNext{to{transform:rotateY(-118deg);opacity:.12}}
+@keyframes bvIn{from{transform:rotateY(-118deg);opacity:.15}to{transform:none;opacity:1}}
+.bv-fog{position:absolute;inset:-6%;background:#eef4fb center/cover no-repeat;filter:blur(4.5px) saturate(.9);transform:scale(1.02)}
+.bv-end:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffffb4,#ffffff86 45%,#ffffffcc)}
+.bv-cta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:24px;z-index:2}
+.bv-cta b{font-family:Unbounded,sans-serif;font-weight:500;font-size:15px;line-height:1.3;color:var(--navy);max-width:11em}
+.bv-cta .btn{font-size:14px;padding:12px 20px}
+.bv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;position:relative;z-index:3}
+.bv-nav{width:42px;height:42px;border-radius:50%;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 20px/1 Manrope,sans-serif;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.bv-nav:hover{background:var(--blue);color:#fff}
+.bv-nav[disabled]{opacity:.35;cursor:default}
+.bv-count{font:700 13px Manrope,sans-serif;color:var(--navy);opacity:.75}
+.bv-tip{margin-top:10px;font-size:13px;color:#3a4a63;text-align:center;transition:opacity .3s}
+.bv[data-face="0"] .bv-tip{opacity:1}
+.bv[data-face]:not([data-face="0"]) .bv-tip{opacity:0;height:0;margin:0;overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .bv-leaf,.bv-leaf.out-next,.bv-leaf.in-next{animation:none!important;transition:none!important}
+}
+</style>
+<script>
+(() => {
+  const bv = document.getElementById('bv'); if (!bv) return;
+  const stage = bv.querySelector('.bv-stage');
+  const leaves = [...bv.querySelectorAll('.bv-leaf')];
+  const count = bv.querySelector('.bv-count');
+  const navs = [...bv.querySelectorAll('.bv-nav')];
+  const labels = ['Portada', 'Página 1 de 3', 'Página 2 de 3', 'Página 3 de 3', 'Fin de la muestra'];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, busy = false;
+  const load = n => {
+    const l = leaves[n]; if (!l) return;
+    if (l.dataset.avif && !l.querySelector('img')) {
+      const pic = document.createElement('picture');
+      const so = document.createElement('source');
+      so.type = 'image/avif'; so.srcset = l.dataset.avif;
+      const im = document.createElement('img');
+      im.src = l.dataset.webp; im.alt = l.dataset.alt || ''; im.width = 900; im.height = 1389; im.decoding = 'async';
+      pic.append(so, im); l.prepend(pic);
+    }
+    if (l.classList.contains('bv-end')) {
+      const fog = l.querySelector('.bv-fog');
+      if (fog && !fog.style.backgroundImage) fog.style.backgroundImage = 'url(' + l.dataset.bg + ')';
+    }
+  };
+  const paint = () => {
+    count.textContent = labels[i];
+    bv.dataset.face = i;
+    navs[0].disabled = i === 0;
+    navs[1].disabled = i === leaves.length - 1;
+  };
+  const go = n => {
+    n = Math.max(0, Math.min(leaves.length - 1, n));
+    if (n === i || busy) return;
+    load(n); load(i);
+    const cur = leaves[i], nxt = leaves[n], fwd = n > i;
+    nxt.classList.add('is-on');
+    nxt.style.zIndex = fwd ? 1 : 2;
+    cur.style.zIndex = fwd ? 2 : 1;
+    if (!still) {
+      if (fwd) cur.classList.add('out-next'); else nxt.classList.add('in-next');
+      busy = true;
+    }
+    const prev = i; i = n; paint();
+    const done = () => {
+      cur.classList.remove('is-on', 'out-next', 'in-next');
+      nxt.classList.remove('in-next');
+      cur.style.zIndex = ''; nxt.style.zIndex = '';
+      busy = false;
+    };
+    if (still) done(); else setTimeout(done, 540);
+  };
+  navs.forEach(b => b.addEventListener('click', () => go(i + Number(b.dataset.go))));
+  stage.addEventListener('click', e => { if (i === 0 && !e.target.closest('a')) go(1); });
+  let x0 = null, y0 = null;
+  stage.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  stage.addEventListener('pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    go(dx < 0 ? i + 1 : i - 1);
+  });
+  bv.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+  });
+  const op = document.getElementById('opener');
+  if (op) op.addEventListener('click', () => { go(1); op.hidden = true; });
+  const lazy = () => leaves.forEach((_, n) => load(n));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { lazy(); ob.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(bv);
+  } else lazy();
+  paint();
+})();
+</script>
+
+<script>
+(() => {
+  const sky = document.querySelector('.holo .sky'); if (!sky) return;
+  const words = ['LoRA', 'QLoRA', 'train()', '{ datos }', 'FastAPI', '</>'];
+  for (let i = 0; i < (innerWidth < 700 ? 12 : 26); i++) {
+    const p = document.createElement('i');
+    if (i % 3 === 0) p.className = 'sheet'; else p.textContent = words[i % words.length];
+    p.style.cssText = `left:${Math.random() * 96}%;--t:${6 + Math.random() * 8}s;--d:${-Math.random() * 14}s`;
+    sky.append(p);
+  }
+})();
+</script>
 
 <section class="colab" id="colab">
 <div class="pro-bg" aria-hidden="true"><i></i><i></i></div>
