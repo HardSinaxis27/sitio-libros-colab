@@ -1,0 +1,26 @@
+{
+ "url": "https://hardsinaxis27.github.io/sitio-libros-colab/",
+ "ms_hasta_seccion": 837,
+ "recursos": [
+  {
+   "n": "css2?family=Unbounded:wght@500;800&family=",
+   "kb": 1,
+   "t": "link"
+  }
+ ],
+ "peso_kb": 1,
+ "peticiones": 1,
+ "clase_win": "rc-win rc-wait rc-show",
+ "ms_menu": 56,
+ "longtask_menu": 96,
+ "ms_ejemplo": -1,
+ "ms_run": 1889,
+ "metricas": {
+  "lcp": 776,
+  "cls": 0.6385592180468456,
+  "fcp": 776,
+  "long": 105
+ },
+ "errores": [],
+ "ms_total": 13010
+}

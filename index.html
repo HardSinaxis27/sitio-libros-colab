@@ -7,7 +7,7 @@
 <meta name="description" content="Libros digitales sobre inteligencia artificial y notebooks de Google Colab personalizados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="icon" href="assets/img/favicon.png">
+<link rel="icon" href="assets/img/logo/favicon.png"><link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#030d27;--navy:#061b49;--blue:#0755b9;--cyan:#00c9f2;--ice:#edf7ff}
@@ -169,7 +169,7 @@ footer h2 .l{animation-name:waveInk}
 <div class="progress"></div>
 <header class="hud">
   <a class="brand" href="#">
-    <svg viewBox="0 0 44 44" aria-hidden="true"><path class="hex" d="M22 2 39 12v20L22 42 5 32V12z"/><path class="link" d="M14 28 22 13l9 17zM22 23v-10M22 23l-8 5M22 23l9 7"/><circle cx="22" cy="13" r="3"/><circle cx="14" cy="28" r="3"/><circle cx="31" cy="30" r="3"/><circle cx="22" cy="23" r="3.5"/></svg>
+    <img class="brand-logo" src="assets/img/logo/emblema-160.webp" srcset="assets/img/logo/emblema-160.webp 160w, assets/img/logo/emblema-320.webp 320w" sizes="56px" width="56" height="41" alt="Sheetrainer CCS Labs" decoding="async">
     <span class="name">SHEETRAINER <em>CCS LABS</em><small>Fine-Tuning y RAG</small></span>
   </a>
   <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i><i></i></button>
@@ -835,8 +835,8 @@ html{scroll-padding-top:90px}
 .tech{scroll-margin-top:-90px}
 header.hud{inset:calc(10px + env(safe-area-inset-top,0px)) 0 auto;margin:auto;width:min(1180px,96%);flex-wrap:nowrap;align-items:center;gap:16px;padding:9px 12px;border:1.5px solid transparent;border-radius:22px;background:linear-gradient(#04112fe8,#04112fe8) padding-box,conic-gradient(from var(--ang),#00c9f222,#00c9f2,#00c9f222 30%,#8b5cf6 65%,#00c9f222) border-box;box-shadow:0 10px 35px #0006,0 0 24px #00c9f233;animation:ang 5s linear infinite;transition:width .4s,padding .4s}
 header.hud.small{width:min(1040px,94%);padding:5px 10px}
-.hud .brand{display:flex;align-items:center;gap:10px}
-.hud svg{width:42px;height:42px;flex:none}
+.hud .brand{display:flex;align-items:center;gap:8px}
+.hud .brand-logo{width:auto;height:36px;flex:none;filter:drop-shadow(0 2px 6px #0008)}
 .hud svg .hex{fill:#0755b955;stroke:#00c9f2;stroke-width:1.5}
 .hud svg .link{fill:none;stroke:#7df5ff;stroke-width:1.3;stroke-dasharray:4 3;animation:data 1s linear infinite}
 .hud svg circle{fill:#fff;animation:node 1.6s ease-in-out infinite alternate}
