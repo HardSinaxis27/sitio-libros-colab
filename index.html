@@ -85,8 +85,8 @@ footer p{font-size:13px}
 
  .tech{height:320vh;padding:0;view-timeline:--tech block}
  .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:clip}
- .track{flex-wrap:nowrap;width:max-content;animation:slide linear both;animation-timeline:--tech;animation-range:contain 0% contain 100%}
- .tile{flex:none;width:min(360px,75vw);height:min(420px,55vh)}
+ .track{flex-wrap:nowrap;width:max-content}
+ .tile{flex:none;width:min(340px,62vw);height:min(420px,55vh)}
 
  .motto h2{background:linear-gradient(90deg,#fff 50%,#ffffff22 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fill linear both;animation-timeline:view();animation-range:entry 40% cover 60%}
 }}
@@ -222,6 +222,7 @@ footer h2 .l{animation-name:waveInk}
       <div class="tile"><div class="logo"><img class="wide" src="assets/img/tecnologias/unsloth.png" alt=""></div><h3>Unsloth</h3></div>
       <div class="tile"><div class="logo"><img src="assets/img/tecnologias/ollama.png" alt=""></div><h3>Ollama</h3></div>
     </div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -683,6 +684,50 @@ header.hud.small{width:min(1040px,94%);padding:5px 10px}
     if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('.hero,#libros,#colab,#tecnologias,#contacto').forEach(el => spy.observe(el));
+})();
+</script>
+<style>
+/* ===== Carrusel de Nuestro laboratorio ===== */
+.dots{display:none;justify-content:center;gap:11px;margin-top:30px}
+.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid #00c9f299;background:transparent;transition:background .4s,box-shadow .4s,scale .4s}
+.dots i.act{background:#00c9f2;border-color:#00c9f2;box-shadow:0 0 12px 3px #00c9f2aa;scale:1.35}
+@supports (animation-timeline:view()){
+@media(prefers-reduced-motion:no-preference){
+ .dots{display:flex}
+ .track{transition:transform .55s cubic-bezier(.34,1.1,.4,1);will-change:transform}
+ .tile{transition:scale .5s cubic-bezier(.34,1.15,.4,1),opacity .5s,filter .5s}
+ .tile:not(.act){scale:.8;opacity:.45;filter:saturate(.55) brightness(.8)}
+ .tile.act{animation:none;border-color:#00c9f2;background:linear-gradient(160deg,#0a63d9aa,#00c9f21f);box-shadow:0 0 60px #00c9f266,inset 0 0 70px #00c9f21a}
+ .tile.act .logo{box-shadow:0 0 40px #00c9f2aa}
+}}
+</style>
+<script>
+// Una tarjeta por vez: la activa al centro, las vecinas apagadas y los puntos marcando en cuál vas
+(() => {
+  const sec = document.querySelector('.tech');
+  if (!sec || !CSS.supports('animation-timeline: view()')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const pin = sec.querySelector('.pin'), track = sec.querySelector('.track');
+  const tiles = [...track.querySelectorAll('.tile')], dots = [...sec.querySelectorAll('.dots i')];
+  if (tiles.length < 2) return;
+  let act = -1, ultimoX = null, enCola = false;
+  const paso = () => {
+    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+    const i = Math.round(p * (tiles.length - 1));
+    if (i !== act) {
+      act = i;
+      tiles.forEach((t, k) => t.classList.toggle('act', k === i));
+      dots.forEach((d, k) => d.classList.toggle('act', k === i));
+    }
+    const t = tiles[i], x = t.offsetLeft + t.offsetWidth / 2 - pin.clientWidth / 2;
+    if (x !== ultimoX) { track.style.transform = 'translate3d(' + (-x) + 'px,0,0)'; ultimoX = x; }
+    enCola = false;
+  };
+  const pedir = () => { if (!enCola) { enCola = true; requestAnimationFrame(paso); } };
+  addEventListener('scroll', pedir, { passive: true });
+  addEventListener('resize', pedir);
+  paso();
 })();
 </script>
 </body>

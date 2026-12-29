@@ -10,7 +10,9 @@ Las tipografías (Unbounded y Manrope) vienen de Google Fonts; si no cargan, cae
 2. `#libros` — "Fine-Tuning con Python", de Jhommis Carvajal, con la portada real.
 3. Banda inclinada con las tecnologías.
 4. `#colab` — las tres tarjetas que se apilan (Cuéntanos / Diseñamos / Ejecutas).
-5. `#tecnologias` — track horizontal fijo mientras se recorre la sección. Cada tarjeta abre un
+5. `#tecnologias` — la sección queda fija mientras se hace scroll y el carrusel avanza tarjeta por
+   tarjeta: la activa al centro, más grande y con el borde encendido, las vecinas apagadas
+   asomando por los lados y una fila de puntos abajo que marca en cuál vas. Cada tarjeta abre un
    diálogo con lo que esa herramienta aporta a RAG y a fine-tuning.
 6. Segunda banda y el lema que se rellena.
 7. `#contacto` — el pie, con el botón de WhatsApp.
