@@ -1,0 +1,211 @@
+{
+ "360": {
+  "lcp": 3792,
+  "lcpEl": "B. ",
+  "fcp": 768,
+  "cls": 0.0126,
+  "tbt_aprox": 0,
+  "peticiones_network": 23,
+  "peticiones_perf": 10,
+  "peso_kb": 417.9,
+  "peso_wire": [
+   [
+    148.9,
+    "portada-fine-tuning.webp"
+   ],
+   [
+    49.7,
+    "Yq6W-LOTXCb04q32xlpwu8Zf.woff2"
+   ],
+   [
+    30.2,
+    "?v=1798552303"
+   ],
+   [
+    29.2,
+    "unsloth.png"
+   ],
+   [
+    28.2,
+    "huggingface.png"
+   ],
+   [
+    24.0,
+    "xn7gYHE41ni1AdIRggexSg.woff2"
+   ],
+   [
+    23.4,
+    "python.png"
+   ],
+   [
+    22.0,
+    "colab.png"
+   ],
+   [
+    21.7,
+    "ollama.png"
+   ],
+   [
+    19.2,
+    "kaggle.png"
+   ]
+  ],
+  "recursos_kb": 0.0,
+  "dom_nodes": 792,
+  "errores": [],
+  "mayores": [
+   [
+    "portada-fine-tuning.webp",
+    148.9,
+    "img"
+   ],
+   [
+    "unsloth.png",
+    29.3,
+    "img"
+   ],
+   [
+    "huggingface.png",
+    28.3,
+    "img"
+   ],
+   [
+    "python.png",
+    23.5,
+    "img"
+   ],
+   [
+    "colab.png",
+    22.2,
+    "img"
+   ],
+   [
+    "ollama.png",
+    21.9,
+    "img"
+   ],
+   [
+    "kaggle.png",
+    19.4,
+    "img"
+   ],
+   [
+    "favicon.png",
+    13.3,
+    "other"
+   ],
+   [
+    "emblema-160.webp",
+    7.2,
+    "img"
+   ],
+   [
+    "css2?family=Unbounded:wght@500;800&family=",
+    1,
+    "link"
+   ]
+  ]
+ },
+ "1280": {
+  "lcp": 1136,
+  "lcpEl": "IMG.brand-logo emblema-160.webp",
+  "fcp": 852,
+  "cls": 0.1767,
+  "tbt_aprox": 0,
+  "peticiones_network": 17,
+  "peticiones_perf": 9,
+  "peso_kb": 403.8,
+  "peso_wire": [
+   [
+    148.8,
+    "portada-fine-tuning.webp"
+   ],
+   [
+    49.7,
+    "Yq6W-LOTXCb04q32xlpwu8Zf.woff2"
+   ],
+   [
+    30.0,
+    "?v=1798552323"
+   ],
+   [
+    29.2,
+    "unsloth.png"
+   ],
+   [
+    28.1,
+    "huggingface.png"
+   ],
+   [
+    24.0,
+    "xn7gYHE41ni1AdIRggexSg.woff2"
+   ],
+   [
+    23.3,
+    "python.png"
+   ],
+   [
+    22.0,
+    "colab.png"
+   ],
+   [
+    21.7,
+    "ollama.png"
+   ],
+   [
+    19.1,
+    "kaggle.png"
+   ]
+  ],
+  "recursos_kb": 0.0,
+  "dom_nodes": 1590,
+  "errores": [],
+  "mayores": [
+   [
+    "portada-fine-tuning.webp",
+    148.9,
+    "img"
+   ],
+   [
+    "unsloth.png",
+    29.3,
+    "img"
+   ],
+   [
+    "huggingface.png",
+    28.3,
+    "img"
+   ],
+   [
+    "python.png",
+    23.5,
+    "img"
+   ],
+   [
+    "colab.png",
+    22.2,
+    "img"
+   ],
+   [
+    "ollama.png",
+    21.9,
+    "img"
+   ],
+   [
+    "kaggle.png",
+    19.4,
+    "img"
+   ],
+   [
+    "emblema-160.webp",
+    7.2,
+    "img"
+   ],
+   [
+    "css2?family=Unbounded:wght@500;800&family=",
+    1,
+    "link"
+   ]
+  ]
+ }
+}
