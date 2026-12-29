@@ -9,7 +9,15 @@ Las tipografías (Unbounded y Manrope) vienen de Google Fonts; si no cargan, cae
 1. `#inicio` — portada: tres palabras, seis logos flotantes y la batalla de naves en canvas.
 2. `#libros` — "Fine-Tuning con Python", de Jhommis Carvajal, con la portada real.
 3. Banda inclinada con las tecnologías.
-4. `#colab` — las tres tarjetas que se apilan (Cuéntanos / Diseñamos / Ejecutas).
+4. `#colab` — "Tu notebook a medida": un cuaderno de Google Colab que se puede tocar de verdad.
+   Diez pestañas de casos de uso (órbitas, sueño, finanzas, texto, imágenes, datos, música, juegos,
+   mapas y clima). Al elegir una, el cuaderno carga ese ejemplo, el botón de ejecutar corre sus
+   celdas con su tiempo al lado y el resultado aparece como gráfico o como tabla. "Ver otro ejemplo"
+   cambia de cuaderno dentro del mismo caso y el botón final de WhatsApp se reescribe con el tema
+   elegido. Debajo, las tres tarjetas de siempre (Cuéntanos / Diseñamos / Ejecutas), ahora con el
+   ícono de cada paso. Los 73 cuadernos de ejemplo viven en `assets/img/colab/`; el código, el CSS
+   y el comportamiento son los del correo de Junior, adaptados al repo. Los íconos son SVG en línea,
+   no emojis, porque los emojis del sistema no siempre se dibujan.
 5. `#tecnologias` — la sección queda fija mientras se hace scroll y el carrusel avanza tarjeta por
    tarjeta: la activa al centro, más grande y con el borde encendido, las vecinas apagadas
    asomando por los lados y una fila de puntos abajo que marca en cuál vas. Cada tarjeta abre un
@@ -47,6 +55,7 @@ espacios, sin guiones).
 | Hablemos (barra superior) | Hola, Sheetrainer CCS Labs |
 | Solicitar el libro | Hola, quiero informacion sobre Fine-Tuning con Python |
 | Solicitar mi notebook | Hola, quiero solicitar un notebook personalizado de Google Colab |
+| Quiero un cuaderno de *tema* (dentro de `#colab`) | Hola, quiero un cuaderno de Google Colab de *tema*, con el caso de uso que esté elegido |
 | Hablemos por WhatsApp (pie) | Hola, Sheetrainer CCS Labs |
 
 ## Rendimiento en el teléfono
