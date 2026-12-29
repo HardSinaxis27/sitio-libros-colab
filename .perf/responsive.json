@@ -1,0 +1,54 @@
+{
+ "1920": {
+  "sw": 1920,
+  "cw": 1920,
+  "alto": 7622,
+  "navVisible": "flex",
+  "burgerVisible": "none",
+  "gridLibros": "none",
+  "pasos": "288px 288px 288px",
+  "tiles": "none",
+  "notebook": 900,
+  "colabAncho": 1920,
+  "heroTexto": 1024
+ },
+ "1440": {
+  "sw": 1440,
+  "cw": 1440,
+  "alto": 7732,
+  "navVisible": "flex",
+  "burgerVisible": "none",
+  "gridLibros": "none",
+  "pasos": "288px 288px 288px",
+  "tiles": "none",
+  "notebook": 900,
+  "colabAncho": 1440,
+  "heroTexto": 1024
+ },
+ "1024": {
+  "sw": 1024,
+  "cw": 1024,
+  "alto": 7821,
+  "navVisible": "none",
+  "burgerVisible": "flex",
+  "gridLibros": "none",
+  "pasos": "288px 288px 288px",
+  "tiles": "none",
+  "notebook": 900,
+  "colabAncho": 1024,
+  "heroTexto": 742
+ },
+ "768": {
+  "sw": 768,
+  "cw": 768,
+  "alto": 7727,
+  "navVisible": "none",
+  "burgerVisible": "flex",
+  "gridLibros": "none",
+  "pasos": "213.281px 213.281px 213.281px",
+  "tiles": "none",
+  "notebook": 676,
+  "colabAncho": 768,
+  "heroTexto": 557
+ }
+}

@@ -257,7 +257,7 @@ x, y = np.meshgrid(*[np.linspace(-3, 3, 200)]*2)</code></details>
 .rc-cell pre:after{content:"▏";animation:rc-blink .8s steps(2) infinite}
 #colab .k{color:#af00db}#colab .s{color:#a31515}#colab .n{color:#098658}#colab .c{color:#008000}
 .rc-status{font-size:13px;color:#5f6368;padding:6px 0;min-height:32px}
-.rc-out{background:#000;height:320px;position:relative;border-radius:6px;overflow:hidden}.rc-out img{width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(-10px)}
+.rc-out{background:#f7fbff;border:1px solid #e2ecf9;height:320px;position:relative;border-radius:6px;overflow:hidden}.rc-out img{width:100%;height:100%;object-fit:contain;opacity:0;transform:translateY(-10px);filter:invert(1) hue-rotate(180deg)}.rc-win.run .rc-out img.show{opacity:.25}
 .rc-out img.show{opacity:1;transform:none;transition:opacity .55s ease,transform .6s ease;animation:rc-zoom 6s ease-out both}
 .rc-cur{position:absolute;width:24px;left:85%;top:90%;pointer-events:none;transition:left .9s ease-in-out,top .9s ease-in-out,scale .15s;filter:drop-shadow(0 2px 3px #0006)}
 .rc-cur.tap{scale:.7}
@@ -372,7 +372,7 @@ async function play(n) {
   cta.textContent = 'Quiero un cuaderno de ' + D[n][4].split(' · ')[0];
   cta.href = 'https://wa.me/584241303136?text=' + encodeURIComponent('Hola, quiero un cuaderno de Google Colab de ' + D[n][4]); q('h3').textContent = D[n][4];
   q('.rc-nums').textContent = code.split('\n').map((l, k) => k + 1).join('\n');
-  img.className = ''; img.src = src; img.alt = 'Resultado: ' + D[n][4];
+  const preload = new Image(); preload.src = src; img.alt = 'Resultado: ' + D[n][4];
   win.classList.remove('run'); pre.textContent = ''; status.textContent = ''; conn.textContent = 'Conectando…';
   await wait(260); if (!alive()) return;
   conn.textContent = '✓ Conectado';
@@ -385,7 +385,7 @@ async function play(n) {
   cur.classList.add('tap'); await wait(90); cur.classList.remove('tap'); if (!alive()) return;
   win.classList.add('run'); status.textContent = 'Ejecutando ' + D[n][4] + '…';
   await wait(520); if (!alive()) return;
-  win.classList.remove('run'); status.textContent = '✓ [' + (n + 1) + ']  ' + D[n][6] + ' s\n' + D[n][5]; img.className = 'show v' + n % 5;
+  win.classList.remove('run'); status.textContent = '✓ [' + (n + 1) + ']  ' + D[n][6] + ' s\n' + D[n][5]; img.src = src; img.className = 'show v' + n % 5;
   cur.style.left = '85%'; cur.style.top = '90%';
   await wait(3200);
   if (alive() && auto && seen) play((n + 1) % D.length);
