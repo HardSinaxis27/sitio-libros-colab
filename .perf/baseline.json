@@ -1,0 +1,127 @@
+{
+ "360": {
+  "lcp": 808,
+  "fcp": 808,
+  "cls": 0.0126,
+  "tbt_aprox": 0,
+  "peticiones": 22,
+  "peso_kb": 0.0,
+  "recursos_kb": 0.0,
+  "dom_nodes": 797,
+  "errores": [],
+  "top_pesos": [],
+  "mayores": [
+   [
+    "portada-fine-tuning.webp",
+    148.9,
+    "img"
+   ],
+   [
+    "unsloth.png",
+    29.3,
+    "img"
+   ],
+   [
+    "huggingface.png",
+    28.3,
+    "img"
+   ],
+   [
+    "python.png",
+    23.5,
+    "img"
+   ],
+   [
+    "colab.png",
+    22.2,
+    "img"
+   ],
+   [
+    "ollama.png",
+    21.9,
+    "img"
+   ],
+   [
+    "kaggle.png",
+    19.4,
+    "img"
+   ],
+   [
+    "favicon.png",
+    5.1,
+    "other"
+   ],
+   [
+    "css2?family=Unbounded:wght@500;800&famil",
+    1,
+    "link"
+   ]
+  ],
+  "total_peticiones_perf": 9
+ },
+ "1280": {
+  "lcp": 552,
+  "fcp": 552,
+  "cls": 0.0176,
+  "tbt_aprox": 0,
+  "peticiones": 17,
+  "peso_kb": 0.0,
+  "recursos_kb": 0.0,
+  "dom_nodes": 1600,
+  "errores": [],
+  "top_pesos": [],
+  "mayores": [
+   [
+    "css2?family=Unbounded:wght@500;800&famil",
+    0,
+    "link"
+   ],
+   [
+    "python.png",
+    0,
+    "img"
+   ],
+   [
+    "colab.png",
+    0,
+    "img"
+   ],
+   [
+    "huggingface.png",
+    0,
+    "img"
+   ],
+   [
+    "ollama.png",
+    0,
+    "img"
+   ],
+   [
+    "kaggle.png",
+    0,
+    "img"
+   ],
+   [
+    "unsloth.png",
+    0,
+    "img"
+   ],
+   [
+    "portada-fine-tuning.webp",
+    0,
+    "img"
+   ],
+   [
+    "xn7gYHE41ni1AdIRggexSg.woff2",
+    0,
+    "css"
+   ],
+   [
+    "Yq6W-LOTXCb04q32xlpwu8Zf.woff2",
+    0,
+    "css"
+   ]
+  ],
+  "total_peticiones_perf": 10
+ }
+}
